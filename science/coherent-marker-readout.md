@@ -99,7 +99,7 @@ Fix $`0<c_0<1`$ and compare contrasts $`+c_0`$ and $`-c_0`$. At fixed word the m
 A_s(c_0)=\frac{[(1+c_0)^s-(1-c_0)^s]^2}{(1-c_0)^s}.
 ```
 
-In particular the argument conditions only on the posterior product distribution, so it bounds any joint POVM on the payload copies after marker readout. Averaging the transcript now reduces the bound to $`A_s(c_0)(1-q_b)^n`$. For a fixed word and fixed partition seed, block records are independent under either sign. Reveal the word and seed at decoding, add relative entropy across blocks, and use the [monotonicity of $`A_s/s`$](collective_converse.md#5-one-hidden-word-across-every-block). The expected divergence over words for $`N`$ charged specimens is at most $`NA_b(c_0)(1-q_b)^n/b`$.
+In particular the argument conditions only on the posterior product distribution, so it bounds any joint POVM on the payload copies after marker readout. Averaging the transcript now reduces the bound to $`A_s(c_0)(1-q_b)^n`$. For a fixed word and fixed partition seed, block records are independent under either sign. Reveal the word and seed at decoding, add relative entropy across blocks, and use the [monotonicity bound](collective_converse.md#5-one-hidden-word-across-every-block) for $`A_s/s`$. The expected divergence over words for $`N`$ charged specimens is at most $`NA_b(c_0)(1-q_b)^n/b`$.
 
 If the learner has worst-case sign error at most $`\alpha<1/2`$, the two augmented laws must have total variation at least $`1-2\alpha`$. Pinsker therefore yields
 
