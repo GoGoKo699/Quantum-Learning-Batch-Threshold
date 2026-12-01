@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-01T15:19:53.549854+00:00",
+  "checked_at_utc": "2026-12-01T15:22:44.222504+00:00",
   "deterministic_seed": 20261115,
   "diagnostic_scope": {
     "absolute_tolerance": 3e-11,
@@ -13,11 +13,11 @@
     "numerical": "Explicit raw matrix/operator, Born-law, odd-Pauli and joint-POVM checks at the listed small dimensions",
     "sampling_note": "Random matrices use a fixed seed. No end-to-end experiment Monte Carlo is presented; decoded Bernoulli laws are checked directly from explicit Born probabilities."
   },
-  "duration_seconds": 1.2527339159969415,
+  "duration_seconds": 1.3782594069998595,
   "input_sha256": {
     "science/README.md": "b100477e433f6628d94da58a5ce535e2e494645fbc6da891e9ec26bf2d99b980",
     "science/attaining_measurements.md": "4e314e4a2642a6db744fb0d972a51ff9b3b2200c082467092717aca7f8b168e6",
-    "science/coherent-marker-readout.md": "dff3ef3f4745d3c9ccad88239bcf6d49b4b812293d302b5e43eeabfe3c52a0d0",
+    "science/coherent-marker-readout.md": "79831e24bac2e59198ed344467222284144d5dbdb8d0fb7708407f109ba67178",
     "science/collective_converse.md": "f0752ad88c4b1680671933db268b206b16546da8c3f8a63490a6f1917e547e36",
     "science/model.md": "68797a1e6cd73a94378764a3d285ba3b843a6ba9f1821574f5225e2f454de8fb",
     "science/noisy-markers.md": "004b85b8b49c3e7588492c88c5ce9f882c7c1d51193baa6e1363f852c51a2fc6",
@@ -52,7 +52,7 @@
         "11": 1024,
         "12": 2049
       },
-      "duration_seconds": 0.018504835999920033,
+      "duration_seconds": 0.020908219001285033,
       "method": "Independent binary symplectic enumeration of star-generator products",
       "name": "binary_symplectic_ghz_counts",
       "passed": true
@@ -60,7 +60,7 @@
     {
       "cases": 154,
       "covered_raw_operator_cases": 66,
-      "duration_seconds": 0.11186673900010646,
+      "duration_seconds": 0.1375383429985959,
       "even_all_z_cases": 3,
       "local_clifford_cases": 32,
       "max_absolute_residual": 3.3306690738754696e-15,
@@ -88,7 +88,7 @@
         7
       ],
       "cases": 240,
-      "duration_seconds": 0.05491325000184588,
+      "duration_seconds": 0.05552789900320931,
       "method": "Binomial average of independently enumerated stabilizer counts versus generating-function closed form",
       "n_values": [
         1,
@@ -116,7 +116,7 @@
     },
     {
       "cases": 9,
-      "duration_seconds": 0.0015868549999140669,
+      "duration_seconds": 0.0023899990010249894,
       "method": "Raw tensor Pauli operators in an independently constructed parity/complement basis",
       "name": "odd_tensor_pauli_representation",
       "passed": true,
@@ -209,7 +209,7 @@
           ]
         }
       ],
-      "duration_seconds": 0.023485363999498077,
+      "duration_seconds": 0.025914963996910956,
       "max_response_to_bound_ratio": 0.7002969721690533,
       "method": "Raw subset-Pauli expectations of random complex pure block effects; explicit Bell-state signed known-site reduction",
       "name": "odd_subset_response_and_signed_reduction",
@@ -221,7 +221,7 @@
     },
     {
       "cases": 20,
-      "duration_seconds": 0.14979295399825787,
+      "duration_seconds": 0.27277309499913827,
       "max_block_hilbert_dimension": 64,
       "max_chi_to_bound_ratio": 0.0030741194785684186,
       "method": "Direct tensor density matrices and independently normalized random general joint POVMs; enumerate unresolved axes at finite +/- contrast",
@@ -490,7 +490,7 @@
     },
     {
       "cases": 323,
-      "duration_seconds": 0.6497426129972155,
+      "duration_seconds": 0.7133843099982187,
       "groups": {
         "exact_finite_exclusion": {
           "asymmetric_value": "11/62",
@@ -516,7 +516,7 @@
       "adaptive_two_site_coverage": 0.812429885030837,
       "adaptive_two_site_coverage_upper_bound": 0.9880696687691327,
       "cases": 358,
-      "duration_seconds": 0.21715434400175582,
+      "duration_seconds": 0.13148091699986253,
       "name": "coherent_marker_exclusion_and_sequential_bound",
       "one_copy_exclusion_error": 0.04465819873852047,
       "passed": true,

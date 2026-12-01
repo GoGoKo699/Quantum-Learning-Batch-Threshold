@@ -93,7 +93,7 @@ This step permits cross-site classical feedback during marker readout, without r
 
 ## Finite signed-contrast converse
 
-Fix $`0<c_0<1`$ and compare contrasts $`+c_0`$ and $`-c_0`$. At fixed word the marker transcript has the same law under the two signs. Once that transcript is classical, the ensuing payload sees the same conditional experiment as in the [posterior-weighted bound](noisy-markers.md#the-posterior-bound-for-arbitrary-joint-measurements). Its odd-Pauli argument bounds the posterior-averaged relative entropy for a block of size $`s`$ by $`A_s(c_0)\prod_i(1-\min_j w_i(j))`$, where
+Fix $`0\lt c_0\lt 1`$ and compare contrasts $`+c_0`$ and $`-c_0`$. At fixed word the marker transcript has the same law under the two signs. Once that transcript is classical, the ensuing payload sees the same conditional experiment as in the [posterior-weighted bound](noisy-markers.md#the-posterior-bound-for-arbitrary-joint-measurements). Its odd-Pauli argument bounds the posterior-averaged relative entropy for a block of size $`s`$ by $`A_s(c_0)\prod_i(1-\min_j w_i(j))`$, where
 
 ```math
 A_s(c_0)=\frac{[(1+c_0)^s-(1-c_0)^s]^2}{(1-c_0)^s}.
@@ -107,7 +107,7 @@ If the learner has worst-case sign error at most $`\alpha<1/2`$, the two augment
 N\ge \frac{2b(1-2\alpha)^2}{A_b(c_0)(1-q_b)^n}.
 ```
 
-An estimator with error tolerance $`\epsilon<c_0`$ on an interval containing these two contrasts supplies such a sign test. At every fixed $`b`$, the lower bound grows exponentially in $`n`$. In particular $`q_2=(1-\sqrt3/2)^2/3`$, giving the exponential comparison at the same cap of two. Measuring each marker in $`Y`$ also gives three distinct finite classical laws, so the [classical protocol](noisy-markers.md#measuring-with-two-retained-axes-at-every-site) provides an exponential-order upper bound for this comparison class at a fixed cap and fixed accuracy. The lower bound above gives a uniform positive exponent, with no claim of a sharp sequential exponent.
+An estimator with error tolerance $`\epsilon\lt c_0`$ on an interval containing these two contrasts supplies such a sign test. At every fixed $`b`$, the lower bound grows exponentially in $`n`$. In particular $`q_2=(1-\sqrt3/2)^2/3`$, giving the exponential comparison at the same cap of two. Measuring each marker in $`Y`$ also gives three distinct finite classical laws, so the [classical protocol](noisy-markers.md#measuring-with-two-retained-axes-at-every-site) provides an exponential-order upper bound for this comparison class at a fixed cap and fixed accuracy. The lower bound above gives a uniform positive exponent, with no claim of a sharp sequential exponent.
 
 The advantage enters through zero-error exclusion, which is weaker than identifying the marker. The markers remain nonorthogonal, and the final decoder separately learns the word. The lower bound applies to marker-first classical readout only. Arbitrary joint processing of marker and payload systems and readout schemes that revisit a marker quantum-mechanically are open in this source model.
 
