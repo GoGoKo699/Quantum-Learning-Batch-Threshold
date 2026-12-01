@@ -366,10 +366,10 @@ The asymptotic laws hold as the payload size grows with reveal probability, accu
 
 **Central question.** After crediting earlier work and all restrictions, what has been established?
 
-**Understanding target.** State the matched fixed-batch base and growing-batch polynomial criterion, explain the feedback comparison, and recover the erasure formula from the minimax omission error. State the signed domain and which operations may use the final marker record.
+**Understanding target.** State the matched fixed-batch base and growing-batch polynomial criterion, explain the feedback comparison, and recover the erasure formula from the minimax omission error. State the signed domain and which operations may use the final marker record. For the cyclic qubit markers, explain why two-copy exclusion gives a different fixed-cap specimen law and identify the lower bound's readout restriction.
 
 **Dependencies and story role.** Synthesizes M11–M29 and closes the narrative phase with the whole scientific account.
 
-**Conceptual connection.** The inherited marker–signal separation and Pauli information budget support a new finite-sign batch frontier; marker exclusion gives the same mechanism for erasure and noisy markers, with no feedback between blocks.
+**Conceptual connection.** The inherited marker–signal separation and Pauli information budget support a new finite-sign batch frontier; marker exclusion gives the same mechanism for erasure and noisy markers, with no feedback between blocks. In the cyclic example, joint readout makes exclusion exact while final identification still has a specimen cost.
 
-**Sources.** Watrous W1–W3 and W5 as the one foundational anchor; [scientific overview](../science/README.md); [phase boundary](../science/phase_boundary.md); [noisy-marker theorem](../science/noisy-markers.md); [resource interpretation](../science/resources.md); [precise prior-work comparison](../references/RELATED_WORK.md).
+**Sources.** Watrous W1–W3 and W5 as the one foundational anchor; [scientific overview](../science/README.md); [phase boundary](../science/phase_boundary.md); [noisy-marker theorem](../science/noisy-markers.md); [coherent marker readout](../science/coherent-marker-readout.md); [resource interpretation](../science/resources.md); [precise prior-work comparison](../references/RELATED_WORK.md).

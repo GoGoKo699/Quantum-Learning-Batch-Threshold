@@ -1,6 +1,6 @@
 # Reproduce the finite scientific checks
 
-The general result follows from the written [finite converse](../science/collective_converse.md), [attaining protocol](../science/attaining_measurements.md), and [phase-boundary argument](../science/phase_boundary.md), and [noisy-marker theorem](../science/noisy-markers.md). This suite checks load-bearing finite algebra and probability calculations independently of those prose derivations.
+The [scientific account](../science/README.md) gives the proofs for erasure, noisy classical, and noncommuting markers. This suite checks finite algebra and probability calculations independently of the written proofs.
 
 ## Run
 
@@ -38,8 +38,9 @@ These structural checks support navigation and reproducibility. Scientific meani
 | Odd-subset response and signed known-site reduction | Listed small block effects and an explicit signed reduction | Evaluate raw matrix expectations, including a reduction with eigenvalues $`-1/2,+1/2`$, rather than assuming it is positive |
 | Finite-contrast joint-POVM bound | 10 block configurations, two nonzero contrasts each, Hilbert dimension at most 64 | Normalize random general joint POVMs independently, evaluate tensor-density Born laws, enumerate unresolved axes, and compare KL, chi-squared divergence and the analytical block bound |
 | Noisy markers and two-axis coverage | Finite rational marker laws, Goldar binomial counts through 64 draws, weighted Pauli and GHZ matrix checks | Enumerate finite dual regions, compare an explicit primal certificate, evaluate weighted odd-Pauli response and reconstruct commutation, coverage, and decoded signs |
+| Noncommuting marker readout | Three cyclic marker states, adaptive two-site readout at cap two, and one to three payload sites | Construct the full projective basis, evaluate two-marker Born laws, enumerate adaptive transcripts, and recover signed payload means from normalized joint outcome operators |
 
-The suite runs the original erasure diagnostics and the [noisy-marker checks](check_noisy_markers.py). The numerical tolerance is $`3\times10^{-11}`$. Binary enumeration and rational identities are exact within their finite ranges; floating-point matrix tests are diagnostics. The maximum GHZ operator residual in the saved run is reported in its test group.
+The suite runs the original erasure diagnostics, the [noisy-marker checks](check_noisy_markers.py), and the [coherent-marker checks](check_coherent_markers.py). The numerical tolerance is $`3\times10^{-11}`$. Binary enumeration and rational identities are exact within their finite ranges; floating-point matrix tests are diagnostics. The maximum GHZ operator residual in the saved run is reported in its test group.
 
 ## Limits
 

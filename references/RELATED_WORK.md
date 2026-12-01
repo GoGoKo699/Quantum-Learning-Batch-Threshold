@@ -14,6 +14,12 @@ The present [finite-accuracy theorem](../science/noisy-markers.md#polynomial-bud
 
 Mishra, Nussbaum and Wilde define classical antidistinguishability (hypothesis exclusion) and identify its asymptotic error exponent as a multivariate Chernoff divergence in Theorem 7. Here the finite-block minimax exclusion problem supplies a parameter for another task: estimating a signed quantum signal. [Primary paper](https://arxiv.org/abs/2309.03723v2)
 
+## Coherent marker exclusion
+
+[Johnston, Russo and Sikora](https://doi.org/10.22331/q-2025-02-04-1622) give an eigenvalue criterion for antidistinguishability of pure states with circulant Gram matrices. [Roy et al.](https://arxiv.org/abs/2601.14410) establish finite-copy exclusion for sets of distinct pure states. Their task ends at ruling out a state. The Fourier-basis construction in the [cyclic-marker protocol](../science/coherent-marker-readout.md) gives the specific two-copy measurement used here and pays separately to identify each marker for final decoding.
+
+[Peres and Wootters](https://doi.org/10.1103/PhysRevLett.66.1119) give a collective advantage for identifying repeated quantum signals. The distinct claim here is a separation in signed-Pauli specimen cost for one fixed source with noncommuting marker qubits. Once the markers become classical records, the lower bound allows arbitrary later payload measurements and adaptive readout order across sites. The collective receiver uses only two copies per signal block and performs its pure-state exclusion measurement separately at each site. Goldar et al. supply the marked-learning task and the original comparison for commuting markers.
+
 ## Signed Pauli information and two-copy adaptation
 
 Chen, Gong and Zhang, [arXiv:2412.19022v1](https://arxiv.org/abs/2412.19022v1), Theorem 1.2, prove that nonadaptive two-copy measurements require $`\Omega(2^{n/2})`$ copies for signed Pauli shadow tomography, whereas adaptive two-copy measurements suffice with $`O(n)`$ copies at constant accuracy. Their proof compares the hidden families $`(I+P_a)/2^n`$ and $`(I-P_a)/2^n`$ through a measurement-information budget.

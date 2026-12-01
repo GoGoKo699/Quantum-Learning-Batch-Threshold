@@ -132,4 +132,4 @@ e_1=\frac{1-u}{3-u},\qquad
 
 This is the sharp exponential specimen order for fixed-accuracy signed estimation with single-copy global measurements. The finite-contrast proof also applies when the full estimation interval includes the endpoints $`c=\pm1`$, by taking an interior pair $`\pm c_0`$ with $`\epsilon\lt c_0\lt 1`$ for the lower bound.
 
-The resource is specimens inside predetermined experiments without cross-block control. The model allows arbitrary within-block joint measurements in the converse and gives a one-payload implementation in the upper bound. The result leaves the minimum coherent storage, connectivity-dependent gate cost and noncommuting marker models open.
+The resource is specimens inside predetermined experiments without cross-block control. The model allows arbitrary within-block joint measurements in the converse and gives a one-payload implementation in the upper bound. The result leaves the minimum coherent storage and connectivity-dependent gate cost open. The [cyclic noncommuting example](coherent-marker-readout.md) uses a separate two-copy exclusion protocol and a lower bound for marker-first classical readout.

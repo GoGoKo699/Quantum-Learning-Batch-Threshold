@@ -4,10 +4,13 @@ This repository studies signed scalar learning from IID native marked-Pauli spec
 
 For pairwise distinct marker laws, polynomial fixed-error specimen cost is possible iff n e_b = O(log n). At fixed b with e_b > 0, the optimal exponential order is (1-e_b)^(-n). At e_b=0, the upper bound still counts final word identification. Goldar's original commuting-qubit markers have e_b = Theta_u(b^(-1/2) exp(-C_u b)), C_u = -log(1-u^2)/2. Their b=1 base is (3-u)/2 per payload qubit. Erasure markers give e_b=(1-q)^b/3. Local single-copy learning with one feedback round uses O(log n) specimens for the stated known distinct markers at fixed accuracy.
 
+For the cyclic noncommuting qubit-marker source, local joint readout of pairs always rules out one false axis and retains the true axis. A preplanned protocol with cap two then uses O(log n) specimens at fixed accuracy and confidence. Any fixed-cap marker-first strategy that reads markers individually into a classical transcript requires exponentially many specimens, even with adaptive order over sites and arbitrary subsequent payload POVMs.
+
 ## Reading routes
 
 - Story and results: README.md, then science/README.md.
 - General marker law, finite weighted converse, actual protocol, and original Goldar source: science/noisy-markers.md.
+- Cyclic pure marker source, explicit Fourier-basis exclusion, charged two-specimen protocol and adaptive marker-first converse: science/coherent-marker-readout.md.
 - Exact erasure source, input/output promises, signed parameter interval, seed/partition rules and resource definitions: science/model.md.
 - Finite lower bound against arbitrary collective block POVMs: science/collective_converse.md. Its authoritative proof uses an odd-tensor logical Pauli algebra, signed partial-trace contraction, marker conditioning, final hidden-word revelation, additive KL and Pinsker.
 - Attaining finite protocol and unconditional failure accounting: science/attaining_measurements.md. It gives GHZ full-support counts, the exact marker-averaged acceptance probability, classical filtering and an ideal-decoder union-bound proof.
@@ -29,6 +32,6 @@ No earlier marker or payload outcome may choose a later block's measurement. Int
 
 The parameter is signed and the comparison domain contains fixed opposite alternatives. Magnitude-only or positive-only estimation is a different task. the marker laws, accuracy and confidence are fixed in the asymptotic iff; the finite inequalities state their parameters explicitly.
 
-b counts source specimens in a preplanned experiment, not simultaneous quantum width, holding time, entanglement depth or circuit depth. The attaining implementation can discard early payloads and use the final payload after reading the block's markers. GHZ entanglement occurs only within that payload. The lower nevertheless permits arbitrary collective b-copy effects.
+b counts source specimens in a preplanned experiment, not simultaneous quantum width, holding time, entanglement depth or circuit depth. The attaining implementation can discard early payloads and use the final payload after reading the block's markers. GHZ entanglement occurs only within that payload. For classical markers the lower permits arbitrary collective b-copy effects. For noncommuting markers the stated lower permits collective payload processing after all markers are read into classical records. Coherent joint marker–payload effects are outside that converse.
 
 Input states are separable and native; no QRAM, unknown-state preparation/inverse oracle, purification or free hidden-word description is supplied. All unused/rejected specimens count. The result is an information-theoretic specimen comparison, without a noisy-device, priority-certification or total training-runtime claim.

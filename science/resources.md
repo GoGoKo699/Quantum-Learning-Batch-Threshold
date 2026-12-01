@@ -123,4 +123,8 @@ O_q\left(\ln\frac n\delta+
 
 specimens, $`O(n)`$ classical working bits for the axes and running statistics, and no coherent carrier between specimens. It needs no entangling receiver gates. Its advantage is against the stated preplanned block model; it is not a separation from every classical-data algorithm or an end-to-end quantum training-speedup claim.
 
+## Coherent marker pairs
+
+The [cyclic noncommuting protocol](coherent-marker-readout.md#two-copy-exclusion-measurement) uses two specimens per signal block. At each site it holds one marker until its partner arrives and performs one joint four-outcome projective measurement on that pair. It then measures only the second payload in a GHZ basis fixed by the marker results and one independent parity coin. Word-identification blocks use single-marker measurements and do not control later settings. The stated budget includes every input, including the first payload in each signal block and every identification payload. The comparison receiver uses no quantum storage of a measured marker and completes marker readout before payload processing.
+
 All receiver operations and storage in this account are ideal. No robustness theorem for faulty markers, receiver noise, finite-temperature memory, source drift, or calibration acquisition is supplied. These are separate physical models, not omitted terms silently treated as zero in a noisy implementation claim.
