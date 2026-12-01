@@ -20,6 +20,7 @@ from pathlib import Path
 
 import numpy as np
 
+from check_coherent_markers import check_all as check_coherent_markers
 from check_noisy_markers import check_all as check_noisy_markers
 
 SEED = 20261115
@@ -414,7 +415,8 @@ def input_hashes(repo):
     paths = sorted((repo / "science").glob("*.md"))
     require(bool(paths), "No science files found for input hashing")
     checker = Path(__file__).resolve()
-    paths.extend([checker, checker.with_name("check_noisy_markers.py")])
+    paths.extend([checker, checker.with_name("check_noisy_markers.py"),
+                  checker.with_name("check_coherent_markers.py")])
     return {str(path.relative_to(repo)): hashlib.sha256(path.read_bytes()).hexdigest()
             for path in paths}
 
@@ -435,6 +437,7 @@ def main():
         ("odd_subset_response_and_signed_reduction", check_pauli_response),
         ("finite_contrast_general_joint_povm_kl", check_joint_kl),
         ("noisy_marker_exclusion_and_coverage", lambda _: check_noisy_markers()),
+        ("coherent_marker_exclusion_and_sequential_bound", check_coherent_markers),
     ):
         test_started = time.perf_counter()
         try:

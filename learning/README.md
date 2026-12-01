@@ -19,5 +19,7 @@ Choose the route that matches what you want to understand.
 
 A batch can choose its measurement using its own markers. The final decoder can use the full record. Keep these two times separate while reading the [erasure example](../science/worked_example.md) and then the [noisy-marker proof](../science/noisy-markers.md). In the latter, compare the probability of eliminating the true axis with the separate cost of identifying the entire word. The batch threshold measures how much information must arrive before measurement.
 
+To study the [noncommuting marker extension](../science/coherent-marker-readout.md), follow the same measurement framework from Watrous. Compare the one-marker exclusion risk, the two-marker Fourier measurement and the ensuing GHZ measurement. Separately identify which information goes into the final word decoder.
+
 The [verification guide](../verification/README.md) separates finite calculations from the analytical proof. [Research references](../references/RELATED_WORK.md) provide attribution and comparisons, while Watrous remains the sole educational anchor.
 

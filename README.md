@@ -1,8 +1,8 @@
 # Quantum Learning Batch Threshold
 
-**How many specimens must a preplanned experiment pool to replace feedback during quantum learning?** A source encodes a signed scalar in a hidden Pauli string. Each site's classical markers are noisy instructions about which Pauli axis to measure. The learner may read a block's own markers before measuring its payload, and an arbitrary joint measurement is allowed inside each block. Measurements in different blocks are fixed independently of earlier outcomes. The decoder can combine all classical records at the end.
+**How many specimens must a preplanned experiment pool to replace feedback during quantum learning?** A source encodes a signed scalar in a hidden Pauli string. Each site's marker registers give noisy information about which Pauli axis to measure. The learner may read a block's own markers before measuring its payload, and an arbitrary joint measurement is allowed inside each block. Measurements in different blocks are fixed independently of earlier outcomes. The decoder can combine all classical records at the end.
 
-Let n be the number of payload qubits and b the block cap. At each site, let e_b be the smallest worst-case probability of mistakenly ruling out the true axis after reading b markers. For three distinct marker laws and fixed accuracy and confidence,
+Let n be the number of payload qubits and b the block cap. At each site, let e_b be the smallest worst-case probability of mistakenly ruling out the true axis after reading b markers. For three distinct finite classical marker laws and fixed accuracy and confidence,
 
 ```math
 \text{polynomial specimen cost}
@@ -16,7 +16,11 @@ ne_b=O(\log n).
 | Goldar et al.'s noisy-qubit markers | For fixed strength u, the logarithmic transition has coefficient $`1/C_u`$, where $`C_u=-\tfrac12\log(1-u^2)`$. The lower edge for polynomial cost is shifted by $`-\tfrac32\log\log n`$ in $`C_u b`$. The single-copy base is $`(3-u)/2`$. |
 | Erasure markers revealing the axis with probability q | The omission error is $`(1-q)^b/3`$, recovering the erasure threshold. |
 
+For a [noncommuting qubit-marker source](science/coherent-marker-readout.md), a joint measurement of two markers at each site rules out one wrong axis with certainty. This gives logarithmic specimen cost at fixed accuracy and confidence with a batch cap of two. Reading markers individually into classical records before touching the payload requires exponentially many specimens at every fixed cap, even with adaptive readout order and arbitrary collective payload measurements.
+
 ## Run the preplanned contrast estimator
+
+These steps apply to the classical-marker source. The [coherent receiver](science/coherent-marker-readout.md#two-copy-exclusion-measurement) uses a separate readout and sample budget.
 
 1. **Set the specimen budget.** Use the known marker laws, block cap $`b`$, accuracy $`\epsilon`$ and failure probability $`\delta`$ to [choose the working block size and sample counts](science/noisy-markers.md#measuring-with-two-retained-axes-at-every-site). Fix `T` signal blocks of $`r\le b`$ specimens each and a separate set of $`M`$ marker-only specimens. Read the marker-only set in the known common basis and save its results for final word identification.
 2. **Measure one payload per signal block.** Read that block's markers and use the known-law omission rule at each site to retain two axes. Map those axes to X and Y with local Clifford gates and record the signs. Toss a fair coin for even or odd Y parity. For the odd class, include a Clifford that exchanges X and Y at one site, recording its sign. Apply the inverse GHZ preparation circuit to the payload, then measure each qubit in Z. With all-to-all connectivity this takes $`n-1`$ CNOTs and one Hadamard after the local basis changes. Save the basis and outcomes. Each setting depends only on that block's markers and independent random choices.
@@ -32,7 +36,8 @@ Start with the [scientific overview](science/README.md).
 |---|---|
 | What is supplied, what must be learned, and which feedback is allowed? | [Model](science/model.md) |
 | How do noisy markers set the batch threshold? | [Marker exclusion theorem and Goldar example](science/noisy-markers.md) |
-| Why can arbitrary collective block measurements not avoid the lower bound? | [Finite converse](science/collective_converse.md) |
+| What changes when markers are noncommuting? | [Coherent two-marker readout and sequential lower bound](science/coherent-marker-readout.md) |
+| Why does the classical-marker lower bound cover arbitrary collective block measurements? | [Finite converse](science/collective_converse.md) |
 | How do GHZ stabilizers attain the exponential coverage factor? | [Attaining measurements](science/attaining_measurements.md) |
 | Where is the logarithmic batch threshold, including its transition scale? | [Phase boundary](science/phase_boundary.md) |
 | How does one complete two-qubit experiment work? | [Worked example](science/worked_example.md) |
@@ -60,7 +65,7 @@ The [verification guide](verification/README.md) identifies exact stabilizer and
 
 ## Scope
 
-The source supplies IID specimens with one fixed hidden word and independent markers in a known common basis. The result concerns signed contrast and ideal receiver operations. The batch cap counts specimens assigned to one experiment. Minimum coherent width, storage time, noncommuting markers, and hardware-dependent costs remain open.
+The source supplies IID specimens with one fixed hidden word and conditionally independent markers. The classical batch law assumes markers in a known common basis. The noncommuting example assumes ideal local two-marker measurements and gives a lower bound for read-once marker-first protocols. Both accounts concern signed contrast and count every specimen assigned to a block. Arbitrary joint marker–payload processing for noncommuting markers, minimum storage requirements, and hardware-dependent costs remain open.
 
 ## Purpose and contact
 

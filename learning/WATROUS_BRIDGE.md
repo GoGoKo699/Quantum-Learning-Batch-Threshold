@@ -171,6 +171,12 @@ An erasure leaves all three axes equally likely. A noisy observation supplies a 
 
 Go through the [weighted converse](../science/noisy-markers.md#the-posterior-bound-for-arbitrary-joint-measurements) and use the [two-axis GHZ measurement](../science/noisy-markers.md#measuring-with-two-retained-axes-at-every-site) to track where the omitted axis and final word estimate enter the protocol. The [Goldar example](../science/noisy-markers.md#polynomial-budgets-and-goldars-noisy-qubit-markers) connects this finite decision problem to the logarithmic batch threshold.
 
+### Distinguishing a state and excluding one
+
+Use the measurement and Born-rule material in W2 for the [coherent marker receiver](../science/coherent-marker-readout.md). First check that the three phase-shifted Fourier vectors span the symmetric subspace of the marker pair. For input label $`j`$, the Born probability of output $`j`$ vanishes. Every observed outcome therefore rules out one label while leaving two candidates. This use of a POVM differs from identification, where each outcome would need to specify the true label.
+
+For the lower bound, express every one-marker readout as a measurement with a classical output. The [conditional exclusion inequality](../science/coherent-marker-readout.md#one-marker-exclusion-and-adaptive-local-readout) bounds the least likely posterior label even when the next measurement depends on earlier results. Notice where the classical transcript appears in the converse and why the joint marker measurement lies outside that readout class.
+
 ## 8. Continue through the project
 
 The [30-milestone map](MILESTONES.md) joins the textbook objects to these project-specific steps. It supplies understanding targets and dependencies, rather than a replacement table of contents for the book.

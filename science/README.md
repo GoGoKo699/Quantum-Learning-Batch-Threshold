@@ -6,6 +6,8 @@ For known finite classical marker laws, let e_b be the minimax error of ruling o
 
 With erasure probability 1−q, the error of ruling out one axis is (1−q)^b/3. The [erasure account](phase_boundary.md) works through that case, including its detailed coverage calculation and feedback comparison.
 
+The [cyclic noncommuting example](coherent-marker-readout.md) isolates a different resource. Two coherent markers allow exact exclusion and polynomial specimen cost at cap two. In the same task, marker-first readout into classical records is exponentially costly at every fixed cap, even when the site and readout basis are chosen adaptively.
+
 ## One connected argument
 
 1. [Model](model.md): source, symmetric signed-contrast task, allowed controls and charged specimens.
@@ -13,7 +15,8 @@ With erasure probability 1−q, the error of ruling out one axis is (1−q)^b/3.
 3. [Attaining measurements](attaining_measurements.md): GHZ stabilizer coverage, unconditional filtering, exact coverage probability and finite sample budget; the adaptive local comparison is included.
 4. [Phase boundary](phase_boundary.md): matching fixed-block exponential base and the growing-cap polynomial-feasibility criterion.
 5. [Noisy markers](noisy-markers.md): the posterior-weighted converse, two-axis GHZ measurement, and the threshold for the original noisy-qubit source.
-6. [Resources and interpretation](resources.md): specimen count, implementation and classical costs, control restrictions and what the batch parameter means.
+6. [Coherent marker readout](coherent-marker-readout.md) explains the explicit two-copy exclusion, the sign estimator and the restricted sequential-marker converse.
+7. [Resources and interpretation](resources.md): specimen count, implementation and classical costs, control restrictions and what the batch parameter means.
 
 A [complete two-qubit example](worked_example.md) shows the source probabilities, three marker cases, Bell-basis signs and final filtering.
 
