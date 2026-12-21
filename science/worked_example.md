@@ -30,7 +30,7 @@ The last row is the two-qubit GHZ measurement. The ordinary Bell basis jointly m
 Y\otimes Y=-(X\otimes X)(Z\otimes Z).
 ```
 
-If their recorded eigenvalues are $`\mathrm{z}_0,\mathrm{z}_2`$, the $`Y\otimes Y`$ eigenvalue is $`-z_0z_2`$. This sign is why counting covered axis words alone is insufficient to implement the decoder.
+If their recorded eigenvalues are $`\mathrm{z}_0,\mathrm{z}_2`$, the $`Y\otimes Y`$ eigenvalue is $`-z_0\,z_2`$. This sign is why counting covered axis words alone is insufficient to implement the decoder.
 
 For an example of a covered random frame, take $`C=S\otimes H`$, where $`S=\mathrm{diag}(1,i)`$ and $`H`$ is Hadamard. Then
 

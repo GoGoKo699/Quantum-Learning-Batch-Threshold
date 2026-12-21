@@ -162,7 +162,7 @@ p_{a,+}(z)-p_{a,-}(z)
 c_0^{|S|}r_{a,S}(z).
 ```
 
-Every eigenvalue of $`I-c_0P_a`$ is at least $`1-c_0`$, so
+Every eigenvalue of $`I-c_0\,P_a`$ is at least $`1-c_0`$, so
 
 ```math
 p_{a,-}(z)\geq(1-c_0)^s p_0(z).
@@ -278,7 +278,7 @@ A_s(c_0)\beta_s^n
 \frac{s}{b}A_b(c_0)\beta_b^n.
 ```
 
-Since $`\sum_js_j(R)\leq N`$ for each seed, the augmented transcript satisfies the single budget bound
+Since $`\sum_j s_j(R)\leq N`$ for each seed, the augmented transcript satisfies the single budget bound
 
 ```math
 D_{\mathrm{KL}}(\mathcal P_+\Vert \mathcal P_-)

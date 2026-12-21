@@ -204,7 +204,8 @@ def check_science_report(repo):
             "Saved scientific report has a missing or failed test group")
     expected = {str(path.relative_to(repo)) for path in (repo / "science").glob("*.md")}
     expected.update({"verification/check_science.py", "verification/check_noisy_markers.py",
-                     "verification/check_coherent_markers.py"})
+                     "verification/check_coherent_markers.py",
+                     "verification/check_local_programmed.py"})
     recorded = report.get("input_sha256", {})
     require(set(recorded) == expected,
             "Saved scientific report's input set differs from current science files/checker")

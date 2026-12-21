@@ -16,11 +16,27 @@ ne_b=O(\log n).
 | Goldar et al.'s noisy-qubit markers | For fixed strength u, the logarithmic transition has coefficient $`1/C_u`$, where $`C_u=-\tfrac12\log(1-u^2)`$. The lower edge for polynomial cost is shifted by $`-\tfrac32\log\log n`$ in $`C_u b`$. The single-copy base is $`(3-u)/2`$. |
 | Erasure markers revealing the axis with probability q | The omission error is $`(1-q)^b/3`$, recovering the erasure threshold. |
 
-For a [noncommuting qubit-marker source](science/coherent-marker-readout.md), a joint measurement of two markers at each site rules out one wrong axis with certainty. This gives logarithmic specimen cost at fixed accuracy and confidence with a batch cap of two. Reading markers individually into classical records before touching the payload requires exponentially many specimens at every fixed cap, even with adaptive readout order and arbitrary collective payload measurements.
+For the same [noncommuting tilted-trine marker source](science/coherent-marker-readout.md), the measurement interface changes the specimen law.
+
+| Reader access at the original marker tilt | Predetermined specimen cost at fixed accuracy and confidence |
+| --- | --- |
+| Measure each marker jointly with its paired payload qubit | **Logarithmic at cap one**, without coupling sites or specimens |
+| Joint marker pairs, followed by a GHZ payload measurement | Logarithmic at cap two |
+| Read individual markers into classical records before touching payloads | Exponential at every fixed cap, even with adaptive marker readout and arbitrary subsequent payload POVMs |
+
+The [singleton receiver](science/local-programmed-readout.md) reports three candidate Pauli signs using one local eight-outcome POVM. Later word identification selects the true sign, exactly reproducing the intended Pauli measurement. For markers with zero-basis population $`t`$, a sharp local receiver exists exactly on the following interval, including the original tilt $`t=3/4`$.
+
+```math
+\frac12-\frac{\sqrt3}{6}\le t\le\frac12+\frac{\sqrt3}{6}.
+```
+
+This interval concerns sharp local programming, not an impossibility of arbitrary global learning outside it.
 
 ## Run the preplanned contrast estimator
 
-These steps apply to the classical-marker source. The [coherent receiver](science/coherent-marker-readout.md#two-copy-exclusion-measurement) uses a separate readout and sample budget.
+For the noncommuting source the [singleton protocol](science/local-programmed-readout.md#the-singleton-block-learning-protocol) measures each marker and its paired payload locally, records all three signs, and decodes with the late word estimate. The [two-marker protocol](science/coherent-marker-readout.md#two-copy-exclusion-measurement) retains its separate readout and sample budget.
+
+The following steps apply to the classical-marker source.
 
 1. **Set the specimen budget.** Use the known marker laws, block cap $`b`$, accuracy $`\epsilon`$ and failure probability $`\delta`$ to [choose the working block size and sample counts](science/noisy-markers.md#measuring-with-two-retained-axes-at-every-site). Fix `T` signal blocks of $`r\le b`$ specimens each and a separate set of $`M`$ marker-only specimens. Read the marker-only set in the known common basis and save its results for final word identification.
 2. **Measure one payload per signal block.** Read that block's markers and use the known-law omission rule at each site to retain two axes. Map those axes to X and Y with local Clifford gates and record the signs. Toss a fair coin for even or odd Y parity. For the odd class, include a Clifford that exchanges X and Y at one site, recording its sign. Apply the inverse GHZ preparation circuit to the payload, then measure each qubit in Z. With all-to-all connectivity this takes $`n-1`$ CNOTs and one Hadamard after the local basis changes. Save the basis and outcomes. Each setting depends only on that block's markers and independent random choices.
@@ -37,6 +53,7 @@ Start with the [scientific overview](science/README.md).
 | What is supplied, what must be learned, and which feedback is allowed? | [Model](science/model.md) |
 | How do noisy markers set the batch threshold? | [Marker exclusion theorem and Goldar example](science/noisy-markers.md) |
 | What changes when markers are noncommuting? | [Coherent two-marker readout and sequential lower bound](science/coherent-marker-readout.md) |
+| Can a single marker and its paired payload replace a batch? | [Sharp local programmed receiver and singleton specimen bound](science/local-programmed-readout.md) |
 | Why does the classical-marker lower bound cover arbitrary collective block measurements? | [Finite converse](science/collective_converse.md) |
 | How do GHZ stabilizers attain the exponential coverage factor? | [Attaining measurements](science/attaining_measurements.md) |
 | Where is the logarithmic batch threshold, including its transition scale? | [Phase boundary](science/phase_boundary.md) |
@@ -65,7 +82,7 @@ The [verification guide](verification/README.md) identifies exact stabilizer and
 
 ## Scope
 
-The source supplies IID specimens with one fixed hidden word and conditionally independent markers. The classical batch law assumes markers in a known common basis. The noncommuting example assumes ideal local two-marker measurements and gives a lower bound for read-once marker-first protocols. Both accounts concern signed contrast and count every specimen assigned to a block. Arbitrary joint marker–payload processing for noncommuting markers, minimum storage requirements, and hardware-dependent costs remain open.
+The source supplies IID specimens with one fixed hidden word and conditionally independent markers. The classical batch law assumes markers in a known common basis. The noncommuting example includes an ideal local marker–payload receiver at cap one, a separate two-marker receiver at cap two, and a lower bound for read-once marker-first protocols. Both accounts concern signed contrast and count every specimen assigned to a block. The sharp-local-programming interval is not a converse for arbitrary global marker–payload processing outside that interval. Minimum storage requirements and hardware-dependent costs remain open.
 
 ## Purpose and contact
 

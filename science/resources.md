@@ -57,7 +57,7 @@ The product-guess alternative uses only local payload measurements and removes t
 
 ## Block cardinality is not simultaneous coherent width
 
-The cap $`b`$ is the number of source copies allowed to participate in each preplanned joint experiment. The converse permits every POVM on those copies, including inter-copy entanglement and arbitrary fresh ancillas. It places no gate-efficiency restriction on such a POVM. No quantum carrier or entangled ancilla persists from one block into the next, and earlier block outcomes do not control later block measurements.
+The cap $`b`$ is the number of source copies allowed to participate in each preplanned joint experiment. For the classical-marker source the converse permits every POVM on those copies, including inter-copy entanglement and arbitrary fresh ancillas. It places no gate-efficiency restriction on such a POVM. No quantum carrier or entangled ancilla persists from one block into the next, and earlier block outcomes do not control later block measurements.
 
 The attaining protocol needs less quantum control than this benchmark allows. It may process the first $`r-1`$ specimens' classical markers sequentially, discard their payloads, and use the final specimen's payload after reading its marker. Only classical records persist between those arrivals. The GHZ version entangles qubits within that final payload and never entangles distinct source copies. Alternatively, one may retain a payload while reading the other markers; that implementation has an additional storage-duration cost that is unnecessary for the stated upper.
 
@@ -126,5 +126,13 @@ specimens, $`O(n)`$ classical working bits for the axes and running statistics, 
 ## Coherent marker pairs
 
 The [cyclic noncommuting protocol](coherent-marker-readout.md#two-copy-exclusion-measurement) uses two specimens per signal block. At each site it holds one marker until its partner arrives and performs one joint four-outcome projective measurement on that pair. It then measures only the second payload in a GHZ basis fixed by the marker results and one independent parity coin. Word-identification blocks use single-marker measurements and do not control later settings. The stated budget includes every input, including the first payload in each signal block and every identification payload. The comparison receiver uses no quantum storage of a measured marker and completes marker readout before payload processing.
+
+## Local marker–payload readout
+
+The [sharp programmed receiver](local-programmed-readout.md) instead measures a marker and its own payload qubit together. The eight effects are rank at most one. The corresponding known isometry embeds the four-dimensional local input into an eight-dimensional outcome space; one fresh ancillary qubit and a known three-qubit unitary suffice for an ideal realization. The local fixed-size measurement may use non-Clifford known operations; no exact fault-tolerant gate count is claimed.
+
+At the original tilt and throughout the stated sharpness interval, the protocol charges every identification and signal specimen, $`M+T`$ as specified in the [finite guarantee](local-programmed-readout.md#the-singleton-block-learning-protocol). Each received specimen has $`2n`$ qubits. Every signal site uses one joint local two-qubit POVM. No intersite or interspecimen quantum gates are needed. Each local outcome is a three-bit sign tuple, so storing all signal records takes $`3nT`$ bits, and the identification statistics and parity decoding take $`O(n(M+T))`$ classical work. The word estimate is used for decoding only, not for control of later measurements. There is no rejection of signal records.
+
+This replaces the cap-two marker holding time and GHZ measurement with local coherent access to both parts of a single specimen. It does not show that reading the marker separately and permitting adaptive payload readout can do the same: the marker-first converse applies at the original tilt to all fixed caps.
 
 All receiver operations and storage in this account are ideal. No robustness theorem for faulty markers, receiver noise, finite-temperature memory, source drift, or calibration acquisition is supplied. These are separate physical models, not omitted terms silently treated as zero in a noisy implementation claim.

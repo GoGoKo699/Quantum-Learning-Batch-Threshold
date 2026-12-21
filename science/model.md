@@ -4,7 +4,7 @@
 
 A source carries a weak, global correlation. Classical markers say how to measure that correlation, but each marker can be erased. A learner with feedback can collect the instructions and then change its measurement. A learner committed to independent, preplanned measurement blocks can use instructions found inside a block, but cannot use one block's record to control another. The question is how large those blocks must be.
 
-The erasure source below makes measurement information explicit. The [noisy-marker theorem](noisy-markers.md) allows any known finite classical marker laws and keeps the same payload, signed task, and experiment schedule.
+The erasure source below makes measurement information explicit. The [noisy-marker theorem](noisy-markers.md) allows any known finite classical marker laws and keeps the same payload, signed task, and experiment schedule. The [noncommuting source](coherent-marker-readout.md) replaces each classical marker with a pure qubit; its [one-specimen receiver](local-programmed-readout.md) uses the same preplanned block rule and the same late word identification but a local joint marker–payload POVM.
 
 ## Source specimens
 
@@ -95,7 +95,7 @@ For $`n\geq2`$, every proper payload marginal is maximally mixed, independent of
 \mathrm{Tr}(P_a\sigma_{a,c})=c.
 ```
 
-A known word would make estimating it a simple Bernoulli-mean problem. Unknown measurement instructions, rather than source entanglement or an expensive implicit state representation, produce the difficulty. The marked-Pauli mechanism is inherited from the closest work; the new quantitative question concerns growing blocks. See [attribution](../references/RELATED_WORK.md).
+A known word would make estimating it a simple Bernoulli-mean problem. Unknown measurement instructions, rather than source entanglement or an expensive implicit state representation, produce the difficulty. The marked-Pauli mechanism is inherited from the closest work; the quantitative questions concern growing blocks and, for the noncommuting marker, coherent access to the paired marker and payload. See [attribution](../references/RELATED_WORK.md).
 
 ## The batch parameter
 

@@ -6,7 +6,7 @@ For known finite classical marker laws, let e_b be the minimax error of ruling o
 
 With erasure probability 1−q, the error of ruling out one axis is (1−q)^b/3. The [erasure account](phase_boundary.md) works through that case, including its detailed coverage calculation and feedback comparison.
 
-The [cyclic noncommuting example](coherent-marker-readout.md) isolates a different resource. Two coherent markers allow exact exclusion and polynomial specimen cost at cap two. In the same task, marker-first readout into classical records is exponentially costly at every fixed cap, even when the site and readout basis are chosen adaptively.
+The [cyclic noncommuting example](coherent-marker-readout.md) isolates a different resource. Two coherent markers allow exact exclusion and polynomial specimen cost at cap two. More directly, the [local marker–payload receiver](local-programmed-readout.md) uses one specimen, reports three candidate Pauli signs per site and selects the correct signs only after word identification. At the original tilt it gives logarithmic specimen cost without coupling sites or copies. Marker-first readout into classical records is exponentially costly at every fixed cap, even when the site and readout basis are chosen adaptively.
 
 ## One connected argument
 
@@ -16,7 +16,8 @@ The [cyclic noncommuting example](coherent-marker-readout.md) isolates a differe
 4. [Phase boundary](phase_boundary.md): matching fixed-block exponential base and the growing-cap polynomial-feasibility criterion.
 5. [Noisy markers](noisy-markers.md): the posterior-weighted converse, two-axis GHZ measurement, and the threshold for the original noisy-qubit source.
 6. [Coherent marker readout](coherent-marker-readout.md) explains the explicit two-copy exclusion, the sign estimator and the restricted sequential-marker converse.
-7. [Resources and interpretation](resources.md): specimen count, implementation and classical costs, control restrictions and what the batch parameter means.
+7. [One-specimen programmed readout](local-programmed-readout.md) constructs the local sharp receiver, characterizes its exact tilt interval, and gives a preplanned cap-one contrast estimator.
+8. [Resources and interpretation](resources.md): specimen count, implementation and classical costs, control restrictions and what the batch parameter means.
 
 A [complete two-qubit example](worked_example.md) shows the source probabilities, three marker cases, Bell-basis signs and final filtering.
 
@@ -24,6 +25,6 @@ The input states are fully separable. Known-axis measurement would be a Bernoull
 
 ## Attribution and evidence
 
-The marked-Pauli adaptivity mechanism and earlier one-copy and two-copy separations are inherited. The batch protocol, finite-contrast converse, and minimax marker-exclusion law determine the boundary for this source and control model. [Related work](../references/RELATED_WORK.md) compares the closest statements and [the bibliography](../references/references.bib) gives their versions.
+The marked-Pauli adaptivity mechanism, earlier one-copy and two-copy separations, and post-processing-assisted programming of sharp observables are inherited. The tilted-trine receiver and its learning guarantee combine the late classical word with the quantum marker–payload joint measurement. The batch protocol, finite-contrast converse, and minimax marker-exclusion law determine the boundary for this source and control model. [Related work](../references/RELATED_WORK.md) compares the closest statements and [the bibliography](../references/references.bib) gives their versions.
 
 [Verification](../verification/README.md) separates exact stabilizer and probability identities, finite matrix checks and protocol simulations from the general analytical proof. The result is an information-theoretic law for the specified source and control structure, not an implementation or priority certificate.
