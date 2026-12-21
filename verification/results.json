@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-21T07:14:03.741937+00:00",
+  "checked_at_utc": "2026-12-21T07:22:09.453639+00:00",
   "deterministic_seed": 20261115,
   "diagnostic_scope": {
     "absolute_tolerance": 3e-11,
@@ -13,13 +13,13 @@
     "numerical": "Explicit raw matrix/operator, Born-law, odd-Pauli and joint-POVM checks at the listed small dimensions",
     "sampling_note": "Random matrices use a fixed seed. No end-to-end experiment Monte Carlo is presented; decoded Bernoulli laws are checked directly from explicit Born probabilities."
   },
-  "duration_seconds": 0.820733618000304,
+  "duration_seconds": 0.6578201600004832,
   "input_sha256": {
     "science/README.md": "3bf02b8d71380e664620c1cf9536f8ea48d3693f86308f382ec79c4aee9f49e9",
     "science/attaining_measurements.md": "4e314e4a2642a6db744fb0d972a51ff9b3b2200c082467092717aca7f8b168e6",
     "science/coherent-marker-readout.md": "628cdf52f7ba64147d55a541fa6c6b9dc08ae09fb8a167c4e893730dcfab27d6",
     "science/collective_converse.md": "d1a29b8502794c8564d0e65ee3a5fd23b6d8135e1d5dce2aaeea275a0841bba4",
-    "science/local-programmed-readout.md": "4da83b6025e3d110cd8377141395409ab7c34b9f89e6687cdeb051cb25d08d98",
+    "science/local-programmed-readout.md": "fdd2246ca499b416b8f6cee7a1da4c803664dff36ea1b4299c4d0b5de0fed546",
     "science/model.md": "cc49ac2f518ab2335ed5c432a62bae020c652470acbccdd92458b76b6f445861",
     "science/noisy-markers.md": "14844b96ea51eb26cbce7a1096834bfed35fa165124c77b691a572b4be9688cf",
     "science/phase_boundary.md": "b716402762a2ae61d7a5bef0310e21a51c65f26e0f4691bfd8717a6eaab84540",
@@ -54,7 +54,7 @@
         "11": 1024,
         "12": 2049
       },
-      "duration_seconds": 0.011098035000031814,
+      "duration_seconds": 0.009054005000507459,
       "method": "Independent binary symplectic enumeration of star-generator products",
       "name": "binary_symplectic_ghz_counts",
       "passed": true
@@ -62,7 +62,7 @@
     {
       "cases": 154,
       "covered_raw_operator_cases": 66,
-      "duration_seconds": 0.0749623680003424,
+      "duration_seconds": 0.06570491200000106,
       "even_all_z_cases": 3,
       "local_clifford_cases": 32,
       "max_absolute_residual": 3.3306690738754696e-15,
@@ -90,7 +90,7 @@
         7
       ],
       "cases": 240,
-      "duration_seconds": 0.03232748799928231,
+      "duration_seconds": 0.02494375100104662,
       "method": "Binomial average of independently enumerated stabilizer counts versus generating-function closed form",
       "n_values": [
         1,
@@ -118,7 +118,7 @@
     },
     {
       "cases": 9,
-      "duration_seconds": 0.0012622960002772743,
+      "duration_seconds": 0.001136630000473815,
       "method": "Raw tensor Pauli operators in an independently constructed parity/complement basis",
       "name": "odd_tensor_pauli_representation",
       "passed": true,
@@ -211,7 +211,7 @@
           ]
         }
       ],
-      "duration_seconds": 0.013553200999012915,
+      "duration_seconds": 0.011136163000628585,
       "max_response_to_bound_ratio": 0.7002969721690533,
       "method": "Raw subset-Pauli expectations of random complex pure block effects; explicit Bell-state signed known-site reduction",
       "name": "odd_subset_response_and_signed_reduction",
@@ -223,7 +223,7 @@
     },
     {
       "cases": 20,
-      "duration_seconds": 0.11009376699985296,
+      "duration_seconds": 0.08527442199920188,
       "max_block_hilbert_dimension": 64,
       "max_chi_to_bound_ratio": 0.0030741194785684186,
       "method": "Direct tensor density matrices and independently normalized random general joint POVMs; enumerate unresolved axes at finite +/- contrast",
@@ -492,7 +492,7 @@
     },
     {
       "cases": 323,
-      "duration_seconds": 0.39859226499902434,
+      "duration_seconds": 0.3368454150004254,
       "groups": {
         "exact_finite_exclusion": {
           "asymmetric_value": "11/62",
@@ -518,7 +518,7 @@
       "adaptive_two_site_coverage": 0.812429885030837,
       "adaptive_two_site_coverage_upper_bound": 0.9880696687691327,
       "cases": 358,
-      "duration_seconds": 0.07816978599839786,
+      "duration_seconds": 0.055514984000183176,
       "name": "coherent_marker_exclusion_and_sequential_bound",
       "one_copy_exclusion_error": 0.04465819873852047,
       "passed": true,
@@ -548,7 +548,7 @@
     },
     {
       "cases": 665,
-      "duration_seconds": 0.09025131499947747,
+      "duration_seconds": 0.058072678999451455,
       "exact_cofactor_cases": 12,
       "local_receiver_cases": 98,
       "marker_identification_cases": 7,

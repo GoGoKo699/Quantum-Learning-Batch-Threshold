@@ -63,8 +63,8 @@ B_-=\begin{pmatrix}
 The signed vector of the four three-column minors spans the respective kernel. Writing it as $`(v_{\pm,0},v_{\pm,1})`$ in its two marker components, direct expansion gives
 
 ```math
-\|v_{\pm,0}\|^2=9\mp3\sqrt3,\qquad
-\|v_{\pm,1}\|^2=9\pm3\sqrt3.
+v_{\pm,0}^\dagger v_{\pm,0}=9\mp3\sqrt3,\qquad
+v_{\pm,1}^\dagger v_{\pm,1}=9\pm3\sqrt3.
 ```
 
 In particular the minors are nonzero. Changing $`t`$ multiplies the two column blocks of the forbidden row matrix by nonzero factors proportional to $`\sqrt t`$ and $`\sqrt{1-t}`$. Thus its rank is unchanged and one kernel vector is
