@@ -177,6 +177,12 @@ Use the measurement and Born-rule material in W2 for the [coherent marker receiv
 
 For the lower bound, express every one-marker readout as a measurement with a classical output. The [conditional exclusion inequality](../science/coherent-marker-readout.md#one-marker-exclusion-and-adaptive-local-readout) bounds the least likely posterior label even when the next measurement depends on earlier results. Notice where the classical transcript appears in the converse and why the joint marker measurement lies outside that readout class.
 
+### Programmed measurements and late decoding
+
+From W2, use the positivity and completeness of a POVM and its Born rule. A positive effect with zero expectation in a pure state annihilates that vector. Apply this fact to the [three forbidden eigenvectors](../science/local-programmed-readout.md#the-forbidden-eigenvector-kernels): one wrong eigenvector from each Pauli axis restricts every sign-labelled effect to a one-dimensional kernel. The marker marginal of its projector then tests whether a sum of these effects can resolve the identity. The [two-orbit construction](../science/local-programmed-readout.md#completeness-fixes-the-interval) is the missing measurement step beyond the textbook. Only one sign per site is used when the final word becomes known. This program-dependent classical relabelling is not the same as programming distinct sharp observables with a fixed output labelling.
+
+For the [singleton estimator](../science/local-programmed-readout.md#the-singleton-block-learning-protocol), apply W1–W3 to the tensor product of the exact evaluated Pauli effects and the two separate statistical errors. Each measured signal gives one parity; no rejected-block count or intra-payload GHZ circuit is needed. Compare this to two-copy exclusion: the protocols keep different information coherent, with a common signed task and final word cost.
+
 ## 8. Continue through the project
 
 The [30-milestone map](MILESTONES.md) joins the textbook objects to these project-specific steps. It supplies understanding targets and dependencies, rather than a replacement table of contents for the book.

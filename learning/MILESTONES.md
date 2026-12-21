@@ -302,17 +302,17 @@ The asymptotic laws hold as the payload size grows with reveal probability, accu
 
 **Sources.** Watrous W1–W3 for probability and measurement foundations; [finite sample guarantee supplied here](../science/attaining_measurements.md#a-finite-sample-guarantee); [complete specimen cost](../science/resources.md#complete-finite-specimen-cost).
 
-### M25 — Separate a sharper base from the feasibility threshold
+### M25 — Separate payload entanglement from local joint readout
 
 **Central question.** Which conclusions require GHZ measurements, and which already follow from local product measurements and feedback?
 
-**Understanding target.** Compare randomized GHZ coverage, random product-axis guesses and the one-feedback-round protocol; distinguish intra-payload entangling gates from inter-copy entanglement and from the source's separability.
+**Understanding target.** Compare randomized GHZ coverage, random product-axis guesses and the one-feedback-round protocol; distinguish intra-payload entangling gates from inter-copy entanglement and from the source's separability. For noncommuting markers explain how an effect that annihilates each of three forbidden marker–payload vectors enables a sign to be selected after the true axis is known.
 
 **Dependencies and story role.** Uses M06, M19 and M23–M24; synthesizes the constructive implementations and their resource meanings.
 
-**Conceptual connection.** GHZ improves the fixed-block exponential base. Neither the polynomial boundary nor the explicit upper requires entanglement between different source specimens.
+**Conceptual connection.** GHZ improves the classical fixed-block exponential base. The noncommuting cap-two receiver couples marker copies, whereas the sharp cap-one receiver couples only a marker and its own payload. The latter removes the need for GHZ readout while preserving the late-word chronology.
 
-**Sources.** Watrous W2 for measurements and circuit composition; [product alternative](../science/attaining_measurements.md#a-product-measurement-alternative); [adaptive local comparison](../science/attaining_measurements.md#one-feedback-round-with-local-single-copy-measurements); [resource table](../science/resources.md#operations-in-the-attaining-block-protocol).
+**Sources.** Watrous W2 for measurements and circuit composition; [product alternative](../science/attaining_measurements.md#a-product-measurement-alternative); [adaptive local comparison](../science/attaining_measurements.md#one-feedback-round-with-local-single-copy-measurements); [resource table](../science/resources.md#operations-in-the-attaining-block-protocol); [forbidden-vector kernels](../science/local-programmed-readout.md#the-forbidden-eigenvector-kernels).
 
 ### M26 — Fixed batches have a matching exponential base
 
@@ -366,10 +366,10 @@ The asymptotic laws hold as the payload size grows with reveal probability, accu
 
 **Central question.** After crediting earlier work and all restrictions, what has been established?
 
-**Understanding target.** State the matched fixed-batch base and growing-batch polynomial criterion, explain the feedback comparison, and recover the erasure formula from the minimax omission error. State the signed domain and which operations may use the final marker record. For the cyclic qubit markers, explain why two-copy exclusion gives a different fixed-cap specimen law and identify the lower bound's readout restriction.
+**Understanding target.** State the matched fixed-batch base and growing-batch polynomial criterion, explain the feedback comparison, and recover the erasure formula from the minimax omission error. State the signed domain and which operations may use the final marker record. For the cyclic qubit markers, distinguish two-copy exclusion from one-copy sharp joint marker–payload readout, explain why a forbidden-vector kernel and completeness determine its tilt interval, and explain why marker-first lower bounds do not apply to that receiver.
 
 **Dependencies and story role.** Synthesizes M11–M29 and closes the narrative phase with the whole scientific account.
 
-**Conceptual connection.** The inherited marker–signal separation and Pauli information budget support a new finite-sign batch frontier; marker exclusion gives the same mechanism for erasure and noisy markers, with no feedback between blocks. In the cyclic example, joint readout makes exclusion exact while final identification still has a specimen cost.
+**Conceptual connection.** The inherited marker–signal separation and Pauli information budget support a new finite-sign batch frontier; marker exclusion gives the same mechanism for erasure and noisy markers, with no feedback between blocks. In the cyclic example, joint marker readout makes exclusion exact, while a local marker–payload POVM realizes the three late-selected sharp Pauli measurements at cap one. Word identification still costs specimens and the sharp-local interval is not a global learning converse.
 
-**Sources.** Watrous W1–W3 and W5 as the one foundational anchor; [scientific overview](../science/README.md); [phase boundary](../science/phase_boundary.md); [noisy-marker theorem](../science/noisy-markers.md); [coherent marker readout](../science/coherent-marker-readout.md); [resource interpretation](../science/resources.md); [precise prior-work comparison](../references/RELATED_WORK.md).
+**Sources.** Watrous W1–W3 and W5 as the one foundational anchor; [scientific overview](../science/README.md); [phase boundary](../science/phase_boundary.md); [noisy-marker theorem](../science/noisy-markers.md); [coherent marker readout](../science/coherent-marker-readout.md); [one-specimen receiver](../science/local-programmed-readout.md); [resource interpretation](../science/resources.md); [precise prior-work comparison](../references/RELATED_WORK.md).

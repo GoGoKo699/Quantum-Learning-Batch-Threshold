@@ -1,6 +1,6 @@
 # Coherent marker readout and the fixed-batch separation
 
-A joint measurement on two noncommuting markers always rules out one false local Pauli axis while retaining the true one. An independent two-marker measurement at each site converts this into a preplanned, two-specimen protocol for the signed contrast. The protocol uses logarithmically many total specimens at fixed accuracy and confidence. For the same source, reading each marker individually before measuring the payload requires exponentially many specimens at any fixed batch cap. The converse allows adaptive readout order and arbitrary collective measurement of the ensuing payloads.
+A joint measurement on two noncommuting markers always rules out one false local Pauli axis while retaining the true one. The [local programmed receiver](local-programmed-readout.md) gives a different, cap-one construction by measuring each marker jointly with its paired payload instead of reading markers first. An independent two-marker measurement at each site converts this into a preplanned, two-specimen protocol for the signed contrast. The protocol uses logarithmically many total specimens at fixed accuracy and confidence. For the same source, reading each marker individually before measuring the payload requires exponentially many specimens at any fixed batch cap. The converse allows adaptive readout order and arbitrary collective measurement of the ensuing payloads.
 
 ## Source and access
 
@@ -35,7 +35,7 @@ Measure in the orthonormal basis whose $`j`$-th vector has coordinates $`z_k\ome
 
 For each two-specimen signal block, perform this measurement independently at every site and retain the two axes not excluded. Drop the first payload. Randomly choose the even or odd class of $`Y`$ parity after mapping the retained pairs to $`X,Y`$ with recorded local Clifford operations. Measure the second payload in the corresponding [GHZ stabilizer basis](noisy-markers.md#measuring-with-two-retained-axes-at-every-site). Every retained pair contains its true axis. Exactly one class contains the true Pauli word, so each block is eligible with probability one half. Its decoded parity has mean $`c`$ when eligible, since the class and exclusion outcomes are independent of the payload at fixed word. The individual marker measurements in a signal block are across copies at one site. They need no quantum operation between sites.
 
-Use a separate, predetermined group of $`M`$ specimens for word identification. Measuring $`Y`$ on each marker gives means $`0,+3/4,-3/4`$ for the three axes. Choose the known mean nearest to the empirical mean at each site. For any $`0<\alpha\le1/3`$, Hoeffding and the union bound give error at most $`\alpha/3`$ if
+Use a separate, predetermined group of $`M`$ specimens for word identification. Measuring $`Y`$ on each marker gives means $`0,+3/4,-3/4`$ for the three axes. Choose the known mean nearest to the empirical mean at each site. For any $`0\lt\alpha\le1/3`$, Hoeffding and the union bound give error at most $`\alpha/3`$ if
 
 ```math
 M=\left\lceil\frac{128}{9}\log\frac{6n}{\alpha}\right\rceil.
@@ -101,7 +101,7 @@ A_s(c_0)=\frac{[(1+c_0)^s-(1-c_0)^s]^2}{(1-c_0)^s}.
 
 In particular the argument conditions only on the posterior product distribution, so it bounds any joint POVM on the payload copies after marker readout. Averaging the transcript now reduces the bound to $`A_s(c_0)(1-q_b)^n`$. For a fixed word and fixed partition seed, block records are independent under either sign. Reveal the word and seed at decoding, add relative entropy across blocks, and use the [monotonicity bound](collective_converse.md#5-one-hidden-word-across-every-block) for $`A_s/s`$. The expected divergence over words for $`N`$ charged specimens is at most $`NA_b(c_0)(1-q_b)^n/b`$.
 
-If the learner has worst-case sign error at most $`\alpha<1/2`$, the two augmented laws must have total variation at least $`1-2\alpha`$. Pinsker therefore yields
+If the learner has worst-case sign error at most $`\alpha\lt1/2`$, the two augmented laws must have total variation at least $`1-2\alpha`$. Pinsker therefore yields
 
 ```math
 N\ge \frac{2b(1-2\alpha)^2}{A_b(c_0)(1-q_b)^n}.
@@ -109,6 +109,6 @@ N\ge \frac{2b(1-2\alpha)^2}{A_b(c_0)(1-q_b)^n}.
 
 An estimator with error tolerance $`\epsilon\lt c_0`$ on an interval containing these two contrasts supplies such a sign test. At every fixed $`b`$, the lower bound grows exponentially in $`n`$. In particular $`q_2=(1-\sqrt3/2)^2/3`$, giving the exponential comparison at the same cap of two. Measuring each marker in $`Y`$ also gives three distinct finite classical laws, so the [classical protocol](noisy-markers.md#measuring-with-two-retained-axes-at-every-site) provides an exponential-order upper bound for this comparison class at a fixed cap and fixed accuracy. The lower bound above gives a uniform positive exponent, with no claim of a sharp sequential exponent.
 
-The advantage enters through zero-error exclusion, which is weaker than identifying the marker. The markers remain nonorthogonal, and the final decoder separately learns the word. The lower bound applies to marker-first classical readout only. Arbitrary joint processing of marker and payload systems and readout schemes that revisit a marker quantum-mechanically are open in this source model.
+For the two-marker protocol the advantage enters through zero-error exclusion, which is weaker than identifying the marker. The markers remain nonorthogonal, and the final decoder separately learns the word. The lower bound applies to marker-first classical readout only. The [one-specimen receiver](local-programmed-readout.md) falls outside this converse and achieves logarithmic specimen cost with a fixed local joint marker–payload measurement; it does not generalize the lower bound to arbitrary joint processing.
 
 [Related work](../references/RELATED_WORK.md#coherent-marker-exclusion) credits the existing state-exclusion criteria and the original marked learning task. The [finite verifier](../verification/README.md) checks the explicit POVM, word-identification signal, posterior bound and payload decoding.

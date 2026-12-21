@@ -21,6 +21,7 @@ from pathlib import Path
 import numpy as np
 
 from check_coherent_markers import check_all as check_coherent_markers
+from check_local_programmed import check_all as check_local_programmed
 from check_noisy_markers import check_all as check_noisy_markers
 
 SEED = 20261115
@@ -416,7 +417,8 @@ def input_hashes(repo):
     require(bool(paths), "No science files found for input hashing")
     checker = Path(__file__).resolve()
     paths.extend([checker, checker.with_name("check_noisy_markers.py"),
-                  checker.with_name("check_coherent_markers.py")])
+                  checker.with_name("check_coherent_markers.py"),
+                  checker.with_name("check_local_programmed.py")])
     return {str(path.relative_to(repo)): hashlib.sha256(path.read_bytes()).hexdigest()
             for path in paths}
 
@@ -438,6 +440,7 @@ def main():
         ("finite_contrast_general_joint_povm_kl", check_joint_kl),
         ("noisy_marker_exclusion_and_coverage", lambda _: check_noisy_markers()),
         ("coherent_marker_exclusion_and_sequential_bound", check_coherent_markers),
+        ("local_programmed_marker_payload_receiver", check_local_programmed),
     ):
         test_started = time.perf_counter()
         try:
@@ -458,7 +461,7 @@ def main():
         "software": {"python": platform.python_version(), "numpy": np.__version__,
                      "platform": platform.platform()},
         "diagnostic_scope": {
-            "exact": "Binary stabilizer enumeration, rational marker-exclusion certificates and binomial identities at listed sizes",
+            "exact": "Binary stabilizer enumeration, rational marker-exclusion certificates, integer cofactor certificates and binomial identities at listed sizes",
             "numerical": "Explicit raw matrix/operator, Born-law, odd-Pauli and joint-POVM checks at the listed small dimensions",
             "absolute_tolerance": TOL,
             "not_established": [

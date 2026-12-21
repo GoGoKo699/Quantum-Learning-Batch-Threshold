@@ -1,9 +1,9 @@
 {
-  "checked_at_utc": "2026-12-01T15:22:44.222504+00:00",
+  "checked_at_utc": "2026-12-21T07:22:09.453639+00:00",
   "deterministic_seed": 20261115,
   "diagnostic_scope": {
     "absolute_tolerance": 3e-11,
-    "exact": "Binary stabilizer enumeration, rational marker-exclusion certificates and binomial identities at listed sizes",
+    "exact": "Binary stabilizer enumeration, rational marker-exclusion certificates, integer cofactor certificates and binomial identities at listed sizes",
     "not_established": [
       "Universal or asymptotic theorem validity by testing",
       "Literature priority or independent expert verification",
@@ -13,27 +13,29 @@
     "numerical": "Explicit raw matrix/operator, Born-law, odd-Pauli and joint-POVM checks at the listed small dimensions",
     "sampling_note": "Random matrices use a fixed seed. No end-to-end experiment Monte Carlo is presented; decoded Bernoulli laws are checked directly from explicit Born probabilities."
   },
-  "duration_seconds": 1.3782594069998595,
+  "duration_seconds": 0.6578201600004832,
   "input_sha256": {
-    "science/README.md": "b100477e433f6628d94da58a5ce535e2e494645fbc6da891e9ec26bf2d99b980",
+    "science/README.md": "3bf02b8d71380e664620c1cf9536f8ea48d3693f86308f382ec79c4aee9f49e9",
     "science/attaining_measurements.md": "4e314e4a2642a6db744fb0d972a51ff9b3b2200c082467092717aca7f8b168e6",
-    "science/coherent-marker-readout.md": "79831e24bac2e59198ed344467222284144d5dbdb8d0fb7708407f109ba67178",
-    "science/collective_converse.md": "f0752ad88c4b1680671933db268b206b16546da8c3f8a63490a6f1917e547e36",
-    "science/model.md": "68797a1e6cd73a94378764a3d285ba3b843a6ba9f1821574f5225e2f454de8fb",
-    "science/noisy-markers.md": "004b85b8b49c3e7588492c88c5ce9f882c7c1d51193baa6e1363f852c51a2fc6",
+    "science/coherent-marker-readout.md": "628cdf52f7ba64147d55a541fa6c6b9dc08ae09fb8a167c4e893730dcfab27d6",
+    "science/collective_converse.md": "d1a29b8502794c8564d0e65ee3a5fd23b6d8135e1d5dce2aaeea275a0841bba4",
+    "science/local-programmed-readout.md": "fdd2246ca499b416b8f6cee7a1da4c803664dff36ea1b4299c4d0b5de0fed546",
+    "science/model.md": "cc49ac2f518ab2335ed5c432a62bae020c652470acbccdd92458b76b6f445861",
+    "science/noisy-markers.md": "14844b96ea51eb26cbce7a1096834bfed35fa165124c77b691a572b4be9688cf",
     "science/phase_boundary.md": "b716402762a2ae61d7a5bef0310e21a51c65f26e0f4691bfd8717a6eaab84540",
-    "science/resources.md": "3fc15808612a44bb37642c38999ddc9ecdde1f271521904ae09e0b68307a68b4",
-    "science/worked_example.md": "cc62ad96bc249d79f93f575677ede53111f5bde8e503ab78cb0d1ba62b9d0225",
+    "science/resources.md": "5464ceb4ed99ca35e6fcc49b80fe68c6b9b1ff8c25aae8aafa44490ed74b1ec8",
+    "science/worked_example.md": "d5f43b9f2389014e875d0634847c4243a3355a6fa41dede2caac0a0b91deb6d0",
     "verification/check_coherent_markers.py": "2b31f439d2cd3a9793d26273378e0939a5a54b4068b5584980a549b5104be778",
+    "verification/check_local_programmed.py": "18832ce2ee1d418c3762eca189e44ddc84c44f94ee46b24588952283352ff6c6",
     "verification/check_noisy_markers.py": "ac10b30a2bacf4cd1a77a20de5ff138c84fe83d4c2e076ad657a0d31700f2031",
-    "verification/check_science.py": "42536c19b6278dfa3a458e276bff3fdde9e704b0737a5a86d1b2c7cff78b7a9e"
+    "verification/check_science.py": "9d2f8357d4db232d08c2a771857e9d65faa43207a23ff2a52a7098346729e817"
   },
   "passed": true,
   "schema_version": 1,
   "software": {
     "numpy": "2.3.5",
     "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
-    "python": "3.12.14"
+    "python": "3.12.16"
   },
   "tests": [
     {
@@ -52,7 +54,7 @@
         "11": 1024,
         "12": 2049
       },
-      "duration_seconds": 0.020908219001285033,
+      "duration_seconds": 0.009054005000507459,
       "method": "Independent binary symplectic enumeration of star-generator products",
       "name": "binary_symplectic_ghz_counts",
       "passed": true
@@ -60,7 +62,7 @@
     {
       "cases": 154,
       "covered_raw_operator_cases": 66,
-      "duration_seconds": 0.1375383429985959,
+      "duration_seconds": 0.06570491200000106,
       "even_all_z_cases": 3,
       "local_clifford_cases": 32,
       "max_absolute_residual": 3.3306690738754696e-15,
@@ -88,7 +90,7 @@
         7
       ],
       "cases": 240,
-      "duration_seconds": 0.05552789900320931,
+      "duration_seconds": 0.02494375100104662,
       "method": "Binomial average of independently enumerated stabilizer counts versus generating-function closed form",
       "n_values": [
         1,
@@ -116,7 +118,7 @@
     },
     {
       "cases": 9,
-      "duration_seconds": 0.0023899990010249894,
+      "duration_seconds": 0.001136630000473815,
       "method": "Raw tensor Pauli operators in an independently constructed parity/complement basis",
       "name": "odd_tensor_pauli_representation",
       "passed": true,
@@ -209,7 +211,7 @@
           ]
         }
       ],
-      "duration_seconds": 0.025914963996910956,
+      "duration_seconds": 0.011136163000628585,
       "max_response_to_bound_ratio": 0.7002969721690533,
       "method": "Raw subset-Pauli expectations of random complex pure block effects; explicit Bell-state signed known-site reduction",
       "name": "odd_subset_response_and_signed_reduction",
@@ -221,7 +223,7 @@
     },
     {
       "cases": 20,
-      "duration_seconds": 0.27277309499913827,
+      "duration_seconds": 0.08527442199920188,
       "max_block_hilbert_dimension": 64,
       "max_chi_to_bound_ratio": 0.0030741194785684186,
       "method": "Direct tensor density matrices and independently normalized random general joint POVMs; enumerate unresolved axes at finite +/- contrast",
@@ -490,7 +492,7 @@
     },
     {
       "cases": 323,
-      "duration_seconds": 0.7133843099982187,
+      "duration_seconds": 0.3368454150004254,
       "groups": {
         "exact_finite_exclusion": {
           "asymmetric_value": "11/62",
@@ -516,7 +518,7 @@
       "adaptive_two_site_coverage": 0.812429885030837,
       "adaptive_two_site_coverage_upper_bound": 0.9880696687691327,
       "cases": 358,
-      "duration_seconds": 0.13148091699986253,
+      "duration_seconds": 0.055514984000183176,
       "name": "coherent_marker_exclusion_and_sequential_bound",
       "one_copy_exclusion_error": 0.04465819873852047,
       "passed": true,
@@ -543,6 +545,36 @@
         ]
       ],
       "two_copy_sequential_omission_lower_bound": 0.005983064143707573
+    },
+    {
+      "cases": 665,
+      "duration_seconds": 0.058072678999451455,
+      "exact_cofactor_cases": 12,
+      "local_receiver_cases": 98,
+      "marker_identification_cases": 7,
+      "max_absolute_residual": 8.881811599741567e-16,
+      "method": "Exact integer cofactor/ring certificates; numerical PSD, completeness, kernel and late-sign marginals; explicit product Born laws at both signed contrasts",
+      "name": "local_programmed_marker_payload_receiver",
+      "original_tilt_seed_populations": [
+        0.08199307169515313,
+        0.5543705646684833
+      ],
+      "outside_interval_cases": 32,
+      "passed": true,
+      "payload_born_cases": 516,
+      "tilt_interval": [
+        0.21132486540518713,
+        0.7886751345948129
+      ],
+      "tilts_tested": [
+        0.21132486540518713,
+        0.21132586540518714,
+        0.25,
+        0.5,
+        0.75,
+        0.7886741345948128,
+        0.7886751345948129
+      ]
     }
   ]
 }
