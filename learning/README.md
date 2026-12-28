@@ -14,6 +14,7 @@ Choose the route that matches what you want to understand.
 | Reading goal | Route through the material | Scientific destination |
 |---|---|---|
 | Understand the experiment | Bridge's source story → two-qubit example → background milestones | [Model](../science/model.md) and [attaining measurements](../science/attaining_measurements.md) |
+| Understand a one-qubit streaming measurement | Bridge Section 8 → M05, M20, M25, M28–M30 | [Spatial threshold](../science/spatial-readout.md) and [resource counts](../science/resources.md#one-qubit-between-sites) |
 | Understand the complete result | Full bridge → example → the whole milestone map | [Overview](../science/README.md), [phase boundary](../science/phase_boundary.md), and [resources](../science/resources.md) |
 | Reconstruct the proof | Bridge's notation and proof connections → example → milestone dependencies | [Finite converse](../science/collective_converse.md) followed by [achievability](../science/attaining_measurements.md) |
 

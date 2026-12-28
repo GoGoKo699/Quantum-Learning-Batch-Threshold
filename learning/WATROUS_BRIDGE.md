@@ -183,7 +183,24 @@ From W2, use the positivity and completeness of a POVM and its Born rule. A posi
 
 For the [singleton estimator](../science/local-programmed-readout.md#the-singleton-block-learning-protocol), apply W1–W3 to the tensor product of the exact evaluated Pauli effects and the two separate statistical errors. Each measured signal gives one parity; no rejected-block count or intra-payload GHZ circuit is needed. Compare this to two-copy exclusion: the protocols keep different information coherent, with a common signed task and final word cost.
 
-## 8. Continue through the project
+## 8. One qubit can connect many sites
+
+Use Watrous Sections 2.3.1–2.3.2 to think of a detector through its effects. If $`E_y`$ gives outcome $`y`$ and we assign it a real score $`g_y`$, then the expected score on state $`\rho`$ is
+
+```math
+\sum_y g_y\mathrm{Tr}(E_y\rho)
+=\mathrm{Tr}\left[\left(\sum_y g_y E_y\right)\rho\right].
+```
+
+To learn a correlation, it is enough that the operator in parentheses equal the desired observable. For example, a score of magnitude two can compensate for a response reduced by a factor of two. Increasing the score also widens its range and raises the specimen budget in Hoeffding's inequality (W1).
+
+The [site instrument](../science/spatial-readout.md#a-local-instrument-with-a-qubit-output) converts a marker and its payload into a record and one output qubit. For a GHZ measurement on two such outputs, the relative bit says which two basis states interfere. The final sign probes the real part of that interference. When the true axis letters are learned, the labels determine whether to multiply that sign by $`1,-1,2`$ or $`-2`$. In a larger group there is still only one phase to correct. Track the effect sum in [the group calculation](../science/spatial-readout.md#decode-interference-across-a-group) to see why splitting the sites into several groups incurs one score factor per group.
+
+Two different resources enter here. A control qubit can participate in many operations in succession, so a detector may have an effect spanning all sites even when only one qubit survives each cut. With only classical storage between sites, fixing a complete outcome history fixes a separate local effect at each site. Discarding some of the history sums these products. The [spatial converse](../science/spatial-readout.md#a-bound-that-works-across-different-partitions) bounds even mixtures whose group boundaries vary from term to term.
+
+For the proof, use W1 on positive operators and W3 on testing. If $`H-S`$ and $`E`$ are positive, then $`\mathrm{Tr}(ES)\le\mathrm{Tr}(EH)`$ by taking a square root of $`E`$ inside the trace. The proof builds a single upper operator for every choice of response signs and every permitted partition. Summing effects then bounds distinguishability by the trace of that operator. Its exponential decay forces many specimens even after the decoder learns the word.
+
+## 9. Continue through the project
 
 The [30-milestone map](MILESTONES.md) joins the textbook objects to these project-specific steps. It supplies understanding targets and dependencies, rather than a replacement table of contents for the book.
 

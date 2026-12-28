@@ -2,13 +2,13 @@
 
 [Repository](../README.md) · [Watrous bridge](WATROUS_BRIDGE.md) · [Scientific overview](../science/README.md) · [Worked experiment](../science/worked_example.md)
 
-The story begins with a correlation whose measurement instructions are partly erased. It ends with a precise answer to how many specimens a preplanned experiment must pool when previous experiments cannot supply feedback. The batch cap counts source copies participating in an experiment; it is not a lower bound on quantum memory width, holding time or inter-copy entanglement.
+The story begins with a correlation whose measurement instructions are partly erased. It asks how many specimens an experiment must pool without feedback, then how many sites a detector must join when one specimen at a time is allowed. A single persistent qubit can connect a growing number of sites.
 
-The map has **11 background/preliminary milestones and 19 narrative/innovation milestones**. The first phase builds the local objects and joins them into the full statistical experiment. The second has seven milestones for the converse, seven for an attaining experiment, and five for the combined resource law and its meaning. This allocation reflects the need to understand both sides of a matched threshold, rather than treating an achievable protocol as a universal lower bound.
+The map has **11 background/preliminary milestones and 19 narrative/innovation milestones**. The first phase builds the local objects and joins them into the full statistical experiment. The second has seven milestones for the batch converse, seven for an attaining experiment and five connecting batch size to the spatial measurement and memory questions. These final milestones integrate the necessary and sufficient resources in each model.
 
 The one educational anchor is John Watrous, [*The Theory of Quantum Information* (2018)](https://cs.uwaterloo.ca/~watrous/TQI/). Source abbreviations below refer to its chapters: **W1**, Mathematical preliminaries; **W2**, Basic notions of quantum information; **W3**, Similarity and distance among states and channels; **W5**, Quantum entropy and source coding. The [bridge](WATROUS_BRIDGE.md) identifies the relevant sections and translates the book's base-two entropy convention to the project's natural logarithms. The anchor supplies foundations, including probability and concentration. The project supplies the marked source, the odd-subset argument, GHZ coverage, its finite sampling calculation and the batch frontier. The map is an understanding route, not a requirement to read those chapters in full, and it does not attempt to cover every technical detail.
 
-The asymptotic laws hold as the payload size grows with reveal probability, accuracy and confidence fixed. The converse uses a fixed interior sign pair and an accuracy smaller than its contrast. The two signs, the independent erasure law and the ban on marker feedback between blocks are part of the result.
+The asymptotic laws hold as the payload size grows with reveal probability, accuracy and confidence fixed. The converse uses a fixed interior sign pair and an accuracy smaller than its contrast. The two signs and the ban on marker feedback between blocks matter in both models. The spatial theorem replaces independent erasures by tilted pure markers at a fixed known tilt.
 
 ## Phase I — Background and preliminaries, local to global
 
@@ -310,7 +310,7 @@ The asymptotic laws hold as the payload size grows with reveal probability, accu
 
 **Dependencies and story role.** Uses M06, M19 and M23–M24; synthesizes the constructive implementations and their resource meanings.
 
-**Conceptual connection.** GHZ improves the classical fixed-block exponential base. The noncommuting cap-two receiver couples marker copies, whereas the sharp cap-one receiver couples only a marker and its own payload. The latter removes the need for GHZ readout while preserving the late-word chronology.
+**Conceptual connection.** GHZ improves the classical fixed-block exponential base. The noncommuting cap-two receiver couples marker copies, whereas the sharp cap-one receiver couples only a marker and its own payload. Within the sharp interval, the latter removes the need for GHZ readout while preserving the late-word chronology. Outside it, a score with the correct mean can still recover the contrast.
 
 **Sources.** Watrous W2 for measurements and circuit composition; [product alternative](../science/attaining_measurements.md#a-product-measurement-alternative); [adaptive local comparison](../science/attaining_measurements.md#one-feedback-round-with-local-single-copy-measurements); [resource table](../science/resources.md#operations-in-the-attaining-block-protocol); [forbidden-vector kernels](../science/local-programmed-readout.md#the-forbidden-eigenvector-kernels).
 
@@ -326,50 +326,50 @@ The asymptotic laws hold as the payload size grows with reveal probability, accu
 
 **Sources.** Watrous W3 for the testing interpretation; [fixed-block law](../science/phase_boundary.md#fixed-blocks-the-exponential-base-matches); [resources](../science/resources.md).
 
-### M27 — Prove polynomial feasibility without filling a large cap
+### M27 — Locate the batch threshold
 
-**Central question.** Why is $`n(1-q)^b=O(\log n)`$ enough for polynomial specimen cost?
+**Central question.** Why is logarithmic residual uncertainty the dividing line for polynomial cost?
 
-**Understanding target.** Explain the inverse-coverage exponent, a working block no larger than order $`\log n`$, and why an allowed cap need not be used in full.
+**Understanding target.** Derive both directions of $`n(1-q)^b=O(\log n)`$ for erasures. Explain the choice of a smaller working block, the contrast prefactor on difficult subsequences and the logarithmic correction. Replace the erasure error by the minimax omission error for general finite classical markers.
 
-**Dependencies and story role.** Uses M10, M23–M24 and M26; derives the sufficient half of the growing-batch criterion.
+**Dependencies and story role.** Uses M10, M16–M18, M23–M24 and M26 to assemble the growing-batch law.
 
-**Conceptual connection.** An asymptotic resource allowance should not force the attaining implementation to acquire unnecessary inputs.
+**Conceptual connection.** The expected number of missed instructions controls the exponential cost. Near the threshold, polynomial cost can tolerate a slowly growing number of omissions.
 
-**Sources.** Watrous W1, logarithms and probability foundations; [large-cap truncation](../science/attaining_measurements.md#a-large-cap-need-not-increase-the-cost); [growing-block sufficiency](../science/phase_boundary.md#growing-blocks-an-if-and-only-if-criterion).
+**Sources.** Watrous W1 and W3 for probability and discrimination. See the [three erasure regimes](../science/phase_boundary.md#three-regimes), [uniform criterion](../science/phase_boundary.md#growing-blocks-an-if-and-only-if-criterion) and [noisy-marker law](../science/noisy-markers.md).
 
-### M28 — Prove necessity along every cap sequence
+### M28 — Read a correlation without sharp local signs
 
-**Central question.** Why can no uniform polynomial budget work when residual instruction uncertainty exceeds logarithmic order?
+**Central question.** What can a site reveal when its marker cannot program an exact local Pauli readout?
 
-**Understanding target.** Track the $`b`$-dependent contrast prefactor, the difficult subsequence and the uniform meaning of a polynomial budget; explain the $`\log\log n`$ correction to the boundary.
+**Understanding target.** Follow the two output amplitudes of the local instrument. Use the late word to decode the phase of their GHZ interference. Explain why the bounded score has the desired Pauli first moment and why each extra group increases its range.
 
-**Dependencies and story role.** Uses M16–M18 and M27; completes the if-and-only-if result without assuming that cap sequences have a limiting exponent.
+**Dependencies and story role.** Uses M02, M05, M20, M22 and M25 to move from classical instructions to coherent readout of one specimen.
 
-**Conceptual connection.** A fixed-batch bound cannot simply be relabelled as a growing-batch theorem; its prefactor must remain controlled in the relevant regime.
+**Conceptual connection.** At $`t=5/6`$ the local sharp receiver fails. The group receiver recovers the signed mean by rescaling the measured interference.
 
-**Sources.** Watrous W3 and W5 as testing foundations; [converse frontier](../science/collective_converse.md#7-consequences-for-the-batch-frontier); [uniform criterion and boundary](../science/phase_boundary.md#growing-blocks-an-if-and-only-if-criterion).
+**Sources.** Watrous W2 for effects and W1 for bounded scores. See the [bridge](WATROUS_BRIDGE.md#8-one-qubit-can-connect-many-sites), [instrument](../science/spatial-readout.md#a-local-instrument-with-a-qubit-output) and [group readout](../science/spatial-readout.md#decode-interference-across-a-group).
 
-### M29 — Read the three regimes as one resource law
+### M29 — Bound measurements with changing partitions
 
-**Central question.** How do fixed, below-threshold logarithmic and near-threshold batches fit the same mechanism?
+**Central question.** Can a mixture of many small group measurements keep enough signal for polynomial cost?
 
-**Understanding target.** Explain exponential, stretched-exponential and polynomial specimen costs from the residual unknown-axis count; retain fixed $`q`$, fixed signed contrast and integer-rounding qualifications.
+**Understanding target.** Explain how a common positive operator bounds the absolute response for each group and why the same bound survives mixtures over partitions. Relate its trace to the number of specimens needed to distinguish opposite contrasts.
 
-**Dependencies and story role.** Uses M26–M28; turns the formal criterion into an intelligible comparative picture.
+**Dependencies and story role.** Uses M05, M08, M17 and M28 to compare the group receiver against all effects with a given group size cap.
 
-**Conceptual connection.** The same factor links a small worked experiment to large-system regimes, while finite examples remain illustrations rather than proofs of an asymptotic law.
+**Conceptual connection.** At fixed tilt in the outer bands both bounds put an exponential cost on the ratio of site count to allowed group size. A detector can tolerate a logarithmic ratio and still learn efficiently.
 
-**Sources.** Watrous W1–W3 as the common framework; [three regimes](../science/phase_boundary.md#three-regimes); [worked experiment](../science/worked_example.md); [verification extent](../verification/README.md).
+**Sources.** Watrous W1–W3 for matrix order, measurements and discrimination. See the [partition bound](../science/spatial-readout.md#a-bound-that-works-across-different-partitions) and [finite guarantees](../science/spatial-readout.md#the-spatial-threshold).
 
-### M30 — State the discovery and its boundary together
+### M30 — Separate input pooling, measurement size and memory
 
-**Central question.** After crediting earlier work and all restrictions, what has been established?
+**Central question.** How can a measurement need large entangled groups yet run with only one qubit between sites?
 
-**Understanding target.** State the matched fixed-batch base and growing-batch polynomial criterion, explain the feedback comparison, and recover the erasure formula from the minimax omission error. State the signed domain and which operations may use the final marker record. For the cyclic qubit markers, distinguish two-copy exclusion from one-copy sharp joint marker–payload readout, explain why a forbidden-vector kernel and completeness determine its tilt interval, and explain why marker-first lower bounds do not apply to that receiver.
+**Understanding target.** State both polynomial criteria and their distinct marker assumptions. Reconstruct the streamed GHZ readout and the product effects generated by classical carry alone. Identify the interval still open for unrestricted one-specimen measurements.
 
-**Dependencies and story role.** Synthesizes M11–M29 and closes the narrative phase with the whole scientific account.
+**Dependencies and story role.** Synthesizes M11–M29, connecting the two thresholds to their physical implementations and limits.
 
-**Conceptual connection.** The inherited marker–signal separation and Pauli information budget support a new finite-sign batch frontier; marker exclusion gives the same mechanism for erasure and noisy markers, with no feedback between blocks. In the cyclic example, joint marker readout makes exclusion exact, while a local marker–payload POVM realizes the three late-selected sharp Pauli measurements at cap one. Word identification still costs specimens and the sharp-local interval is not a global learning converse.
+**Conceptual connection.** Batch size counts specimens that may interact. Group size counts sites joined by effects. A single qubit can retain interference between successive arrivals within a specimen. In every case the word must still be inferred from charged inputs, and earlier specimen outcomes cannot change later settings in the cap-one experiment.
 
-**Sources.** Watrous W1–W3 and W5 as the one foundational anchor; [scientific overview](../science/README.md); [phase boundary](../science/phase_boundary.md); [noisy-marker theorem](../science/noisy-markers.md); [coherent marker readout](../science/coherent-marker-readout.md); [one-specimen receiver](../science/local-programmed-readout.md); [resource interpretation](../science/resources.md); [precise prior-work comparison](../references/RELATED_WORK.md).
+**Sources.** Watrous W1–W3 and W5. See the [overview](../science/README.md), [classical batch law](../science/noisy-markers.md), [streaming argument](../science/spatial-readout.md#one-qubit-between-sites), [extreme tilts](../science/spatial-readout.md#a-limit-even-for-unrestricted-measurements), [resource account](../science/resources.md) and [prior work](../references/RELATED_WORK.md).

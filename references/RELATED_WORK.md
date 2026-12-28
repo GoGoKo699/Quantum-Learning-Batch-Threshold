@@ -26,6 +26,14 @@ Mishra, Nussbaum and Wilde define classical antidistinguishability (hypothesis e
 
 [Heinosaari and Tukiainen](https://arxiv.org/abs/1412.0419) prove orthogonality of pure programs for distinct sharp observables in the absence of observable-dependent post-processing. There is no conflict: the three-bit output is a common refinement and the selected bit depends on the actual axis only during final classical decoding. Inherited programmable-measurement ideas are distinct from the demonstrated singleton-block learning consequence of this source.
 
+## Spatial measurements and programmed interference
+
+[Ippoliti, *Quantum* **8**, 1293 (2024)](https://doi.org/10.22331/q-2024-03-21-1293), Section 4, evaluates GHZ-basis classical shadows for compatible Pauli observables. For a suitable restricted family of weight-$`k`$ strings the squared shadow norm scales as $`(3/2)^k`$ at large $`k`$. The experiment has no tilted quantum markers. A GHZ basis alone need not give a bounded score for an arbitrary full-support word.
+
+Here the [site instrument](../science/spatial-readout.md#a-local-instrument-with-a-qubit-output) uses the supplied marker to make two amplitudes differ by the desired Pauli and a phase. Summing signed GHZ effects and decoding with the late word yields a bounded first moment for every axis word at fixed group count. The [converse](../science/spatial-readout.md#a-bound-that-works-across-different-partitions) allows different spatial partitions in different terms of one effect. It bounds sample cost even when each site can access marker and payload jointly. The local sharp-program obstruction above only excludes exact reproduction of each local projective measurement. Goldar et al.'s Section V uses markers diagonal in a common basis, so those markers cannot supply the interference used here.
+
+The same GHZ readout can run with one persistent control qubit. This separates the number of sites entangled in an effect from the memory surviving a site boundary. The restriction is one pass within each specimen, with no entangled resource shared in advance and no feedback between specimens.
+
 ## Signed Pauli information and two-copy adaptation
 
 Chen, Gong and Zhang, [arXiv:2412.19022v1](https://arxiv.org/abs/2412.19022v1), Theorem 1.2, prove that nonadaptive two-copy measurements require $`\Omega(2^{n/2})`$ copies for signed Pauli shadow tomography, whereas adaptive two-copy measurements suffice with $`O(n)`$ copies at constant accuracy. Their proof compares the hidden families $`(I+P_a)/2^n`$ and $`(I-P_a)/2^n`$ through a measurement-information budget.

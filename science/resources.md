@@ -1,6 +1,6 @@
 # What the learning task costs
 
-The result compares specimen budgets for one scalar learning task. It charges every source specimen and limits which specimens may participate in one experiment. It does not establish an optimal coherent-width, memory-lifetime, circuit-depth, heat, or end-to-end training-time law.
+The batch law compares specimen budgets for one scalar learning task. Every source specimen counts. For tilted quantum markers the [one-pass protocol](#one-qubit-between-sites) also determines the minimum coherent storage between sites in the stated tilt bands. General memory lifetime, circuit depth, heat and end-to-end training time require separate models.
 
 The source and experiment classes are specified in the [model](model.md). Explicit finite costs and the decoding guarantee are proved in [attaining measurements](attaining_measurements.md).
 
@@ -134,5 +134,13 @@ The [sharp programmed receiver](local-programmed-readout.md) instead measures a 
 At the original tilt and throughout the stated sharpness interval, the protocol charges every identification and signal specimen, $`M+T`$ as specified in the [finite guarantee](local-programmed-readout.md#the-singleton-block-learning-protocol). Each received specimen has $`2n`$ qubits. Every signal site uses one joint local two-qubit POVM. No intersite or interspecimen quantum gates are needed. Each local outcome is a three-bit sign tuple, so storing all signal records takes $`3nT`$ bits, and the identification statistics and parity decoding take $`O(n(M+T))`$ classical work. The word estimate is used for decoding only, not for control of later measurements. There is no rejection of signal records.
 
 This replaces the cap-two marker holding time and GHZ measurement with local coherent access to both parts of a single specimen. It does not show that reading the marker separately and permitting adaptive payload readout can do the same: the marker-first converse applies at the original tilt to all fixed caps.
+
+## One qubit between sites
+
+The [spatial construction](spatial-readout.md) uses $`M`$ identification specimens and $`T`$ signal specimens with one preplanned measurement each. Each contains $`2n`$ qubits. Process each of the $`r=\lceil n/k\rceil`$ groups in order. The site instrument has eight classical labels and one quantum output. Its isometry from four dimensions to sixteen can use the incoming pair, two fresh zero qubits and a known four-qubit unitary, followed by measuring three qubits. The implementation assumes ideal operations calibrated to the supplied tilt.
+
+Within a group the first output controls one CNOT per later output. Measure each target immediately and finish by reading the control in the $`X`$ basis. This costs $`n-r`$ intersite CNOTs and $`r`$ control readouts per signal specimen. One qubit crosses site boundaries within a nonsingleton group. Between groups and between specimens only classical records persist. A direct record takes three instrument bits and one GHZ measurement bit per site, or $`4nT`$ bits for all signals. The identification data can be stored as $`n`$ counts through $`M`$. Decoding each group needs a phase exponent modulo three and a sign. Multiplying the scores over groups gives a signed power of two with exponent at most $`r`$. Direct processing takes $`O(n(M+T))`$ elementary label operations plus accumulation of the integer scores.
+
+At $`1/\sqrt3\lt |2t-1|\le2/3`$, the [one-pass lower bound](spatial-readout.md#one-qubit-between-sites) excludes zero quantum carry for polynomial cost even with free classical records. It assumes no preshared entanglement, no revisiting sites and no interspecimen control. Allowing every site in one group attains logarithmic specimen cost with a single qubit crossing each cut. Its storage lifetime may grow with the number of arrivals.
 
 All receiver operations and storage in this account are ideal. No robustness theorem for faulty markers, receiver noise, finite-temperature memory, source drift, or calibration acquisition is supplied. These are separate physical models, not omitted terms silently treated as zero in a noisy implementation claim.
