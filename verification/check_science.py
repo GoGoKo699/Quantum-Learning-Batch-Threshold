@@ -23,6 +23,7 @@ import numpy as np
 from check_coherent_markers import check_all as check_coherent_markers
 from check_local_programmed import check_all as check_local_programmed
 from check_noisy_markers import check_all as check_noisy_markers
+from check_spatial import check_all as check_spatial
 
 SEED = 20261115
 TOL = 3e-11
@@ -418,7 +419,8 @@ def input_hashes(repo):
     checker = Path(__file__).resolve()
     paths.extend([checker, checker.with_name("check_noisy_markers.py"),
                   checker.with_name("check_coherent_markers.py"),
-                  checker.with_name("check_local_programmed.py")])
+                  checker.with_name("check_local_programmed.py"),
+                  checker.with_name("check_spatial.py")])
     return {str(path.relative_to(repo)): hashlib.sha256(path.read_bytes()).hexdigest()
             for path in paths}
 
@@ -441,6 +443,7 @@ def main():
         ("noisy_marker_exclusion_and_coverage", lambda _: check_noisy_markers()),
         ("coherent_marker_exclusion_and_sequential_bound", check_coherent_markers),
         ("local_programmed_marker_payload_receiver", check_local_programmed),
+        ("spatial_depth_and_streaming_readout", check_spatial),
     ):
         test_started = time.perf_counter()
         try:

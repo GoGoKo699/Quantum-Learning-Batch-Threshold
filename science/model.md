@@ -4,7 +4,7 @@
 
 A source carries a weak, global correlation. Classical markers say how to measure that correlation, but each marker can be erased. A learner with feedback can collect the instructions and then change its measurement. A learner committed to independent, preplanned measurement blocks can use instructions found inside a block, but cannot use one block's record to control another. The question is how large those blocks must be.
 
-The erasure source below makes measurement information explicit. The [noisy-marker theorem](noisy-markers.md) allows any known finite classical marker laws and keeps the same payload, signed task, and experiment schedule. The [noncommuting source](coherent-marker-readout.md) replaces each classical marker with a pure qubit; its [one-specimen receiver](local-programmed-readout.md) uses the same preplanned block rule and the same late word identification but a local joint marker–payload POVM.
+The erasure source below makes measurement information explicit. The [noisy-marker theorem](noisy-markers.md) allows any known finite classical marker laws and keeps the same payload, signed task, and experiment schedule. The [noncommuting source](coherent-marker-readout.md) replaces each classical marker with a pure qubit; its [one-specimen receiver](local-programmed-readout.md) uses the same preplanned block rule and the same late word identification but a local joint marker–payload POVM. The [spatial model](spatial-readout.md#the-spatial-threshold) keeps the cap at one and varies how many marker–payload sites an effect can join.
 
 ## Source specimens
 

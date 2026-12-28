@@ -8,6 +8,8 @@ With erasure probability 1−q, the error of ruling out one axis is (1−q)^b/3.
 
 The [cyclic noncommuting example](coherent-marker-readout.md) isolates a different resource. Two coherent markers allow exact exclusion and polynomial specimen cost at cap two. More directly, the [local marker–payload receiver](local-programmed-readout.md) uses one specimen, reports three candidate Pauli signs per site and selects the correct signs only after word identification. At the original tilt it gives logarithmic specimen cost without coupling sites or copies. Marker-first readout into classical records is exponentially costly at every fixed cap, even when the site and readout basis are chosen adaptively.
 
+At a larger tilt, a [spatial threshold](spatial-readout.md) separates the number of sites in an entangled measurement from the number of qubits stored between arrivals. At $`t=5/6`$, classical storage alone costs exponentially many specimens in a one-pass site stream. One carried qubit lets interference preserve the sign across the whole specimen. For polynomial cost the allowed group size must grow at least as fast as $`n/\log n`$, even for sums of products over different partitions.
+
 ## One connected argument
 
 1. [Model](model.md): source, symmetric signed-contrast task, allowed controls and charged specimens.
@@ -17,7 +19,8 @@ The [cyclic noncommuting example](coherent-marker-readout.md) isolates a differe
 5. [Noisy markers](noisy-markers.md): the posterior-weighted converse, two-axis GHZ measurement, and the threshold for the original noisy-qubit source.
 6. [Coherent marker readout](coherent-marker-readout.md) explains the explicit two-copy exclusion, the sign estimator and the restricted sequential-marker converse.
 7. [One-specimen programmed readout](local-programmed-readout.md) constructs the local sharp receiver, characterizes its exact tilt interval, and gives a preplanned cap-one contrast estimator.
-8. [Resources and interpretation](resources.md): specimen count, implementation and classical costs, control restrictions and what the batch parameter means.
+8. [Spatial readout](spatial-readout.md) gives the one-qubit streaming construction, a matching criterion for polynomial cost with bounded group size, and an obstruction at extreme tilt.
+9. [Resources and interpretation](resources.md) accounts for specimens, measurement operations, persistent memory, classical costs and control restrictions.
 
 A [complete two-qubit example](worked_example.md) shows the source probabilities, three marker cases, Bell-basis signs and final filtering.
 
