@@ -200,10 +200,10 @@ D_l=\frac{1}{3\cdot2^l}\sum_{j=0}^2 \rho_j\otimes P_j^{\otimes l},
 \rho_j=(|\psi_j\rangle\langle\psi_j|)^{\otimes N}.
 ```
 
-For odd $`l`$ the first two Pauli powers anticommute and square to the identity. They act as $`X,Y`$ on a qubit tensored with a common identity of dimension $`2^{l-1}`$. Indeed one reflection exchanges the two eigenspaces of the other, so pairing their basis vectors gives identical qubit blocks up to a fixed rotation. Thus after dividing by $`2^l`$ the first two terms together have trace norm $`\|\rho_0-i\rho_1\|_1`$, by the two off-diagonal blocks. The squared overlap of the two marker vectors is $`u^N`$. On their span the squared singular values of $`\rho_0-i\rho_1`$ sum to two and their product is $`(1-u^N)^2`$, by the determinant in a basis starting with the first marker vector. The coincident case follows by continuity. Adding the third term by the triangle inequality gives
+For odd $`l`$ the first two Pauli powers anticommute and square to the identity. They act as $`X,Y`$ on a qubit tensored with a common identity of dimension $`2^{l-1}`$. Indeed one reflection exchanges the two eigenspaces of the other, so pairing their basis vectors gives identical qubit blocks up to a fixed rotation. Thus after dividing by $`2^l`$ the first two terms together have trace norm $`\Vert \rho_0-i\rho_1\Vert _1`$, by the two off-diagonal blocks. The squared overlap of the two marker vectors is $`u^N`$. On their span the squared singular values of $`\rho_0-i\rho_1`$ sum to two and their product is $`(1-u^N)^2`$, by the determinant in a basis starting with the first marker vector. The coincident case follows by continuity. Adding the third term by the triangle inequality gives
 
 ```math
-\|D_l\|_1\le\frac{1+2\sqrt{1-u^N/2}}{3}\le1-u^N/6 .
+\Vert D_l\Vert _1\le\frac{1+2\sqrt{1-u^N/2}}{3}\le1-u^N/6 .
 ```
 
 Trace norms multiply over sites. Summing over the odd subsets and bounding the coefficient sum by $`(1+c_0)^N`$ proves the inequality. Since $`u\ge1/4`$, even $`N\le(\log n)/(2\log 4)`$ would make its right side vanish as $`n`$ grows. Thus logarithmic specimen cost for the one-qubit stream is optimal in order even against a joint receiver with the same source and no extra word information.
@@ -222,7 +222,7 @@ A=3^{-n}\sum_w s(w)|\phi_w\rangle\langle\phi_w|\otimes P_w,
 Then $`S_n(s)=(R^{\otimes n})^{1/2} A (R^{\otimes n})^{1/2}`$. In the fourth trace moment only local quadruples of identical letters or two equal pairs contribute. The corresponding Pauli trace has modulus two. Equal marker letters have overlap $`1+x`$ and unequal letters have overlap modulus $`\sqrt{1-x+x^2}`$. On the four-position cycle there are three constant patterns, twelve with the pairs adjacent and six with alternating letters. Taking absolute values removes all dependence on the sign table and makes the sum factor across sites. With $`u=1+x`$ and $`v=1-x+x^2`$,
 
 ```math
-\|A\|_\infty^4\le\mathrm{Tr}(A^4)\le L(x)^n,\qquad
+\Vert A\Vert _\infty^4\le\mathrm{Tr}(A^4)\le L(x)^n,\qquad
 L(x)=\frac{2}{81}(3u^4+12u^2v+6v^2).
 ```
 
